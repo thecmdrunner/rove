@@ -47,7 +47,7 @@ What iPadOS lets an app reach decides most of this.
 
 ## Limits to know about
 
-- **Starting needs a helper.** iPadOS lets an app run generated code only after a debugger approves it. Today a connected Mac does that on each cold start. Doing it on the iPad alone is a goal.
+- **Starting needs a helper.** iPadOS lets an app run generated code only after a debugger approves it. We use a connected Mac for that on each cold start. Henge also supports on-iPad helpers such as StikDebug, which we have not tested yet.
 - **No App Store.** You sign and install the app yourself. With a free Apple account, the signature lasts 7 days.
 - **Linux pauses in the background.** iPadOS suspends it when you switch to another app.
 - **Kiosk mode can't lock the iPad.** Turn on Guided Access in iPadOS for that.
@@ -60,7 +60,7 @@ What iPadOS lets an app reach decides most of this.
 4. **Native feel.** On-screen keyboard, rotation, battery and smooth gestures.
 5. **Safe updates.** Install, check and undo.
 6. **Pencil.** Pressure, tilt and hover.
-7. **Reach.** Start without a Mac, then explore USB.
+7. **Reach.** A simple start without a Mac, then USB.
 
 ## Credits
 
