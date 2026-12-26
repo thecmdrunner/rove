@@ -1,10 +1,10 @@
-# Sarsen
+# Toboggan
 
 Linux on the iPad that feels like it belongs there. It runs locally, with no jailbreak and no remote desktop.
 
-Sarsens are the big stone slabs that make up Stonehenge. This one is built on [Henge](https://github.com/Leviidev/Henge), for a slab you already own.
+When penguins want to move fast, they drop onto their bellies and glide over the ice. It's called tobogganing, and it's how Linux should feel under your fingers.
 
-> **Status: design stage. There is nothing to install yet.** We have run Omarchy (Arch Linux with Hyprland) on an M5 iPad Pro using [henge-ngx](https://github.com/hartlco/henge-ngx): Metal graphics, network, keyboard, mouse and clipboard sync all work. Sarsen replaces that desktop with one made for touch.
+> **Status: design stage. There is nothing to install yet.** We have run Omarchy (Arch Linux with Hyprland) on an M5 iPad Pro using [henge-ngx](https://github.com/hartlco/henge-ngx): Metal graphics, network, keyboard, mouse and clipboard sync all work. Toboggan replaces that desktop with one made for touch.
 
 ## Vision
 
@@ -19,7 +19,7 @@ Sarsens are the big stone slabs that make up Stonehenge. This one is built on [H
 | Layer | Plan |
 | --- | --- |
 | iPad app | henge-ngx, through [our fork](https://github.com/thecmdrunner/henge-ngx). It runs ARM Linux on the iPad's ARM chip, so there is no x86 emulation. |
-| Kernel | Henge's small Linux kernel, plus the few drivers Sarsen needs. |
+| Kernel | Henge's small Linux kernel, plus the few drivers Toboggan needs. |
 | System | Read-only Debian image. Two copies are kept, so an update can be undone. |
 | Your data | A separate disk that survives updates and resets. |
 | Tablet mode | [Phosh](https://phosh.mobi), GNOME's touch shell for phones and tablets. |
@@ -64,6 +64,6 @@ What iPadOS lets an app reach decides most of this.
 
 ## Credits
 
-Sarsen depends on [Henge](https://github.com/Leviidev/Henge) by Leviidev and [henge-ngx](https://github.com/hartlco/henge-ngx) by hartlco, who did the hard part.
+Toboggan depends on [Henge](https://github.com/Leviidev/Henge) by Leviidev and [henge-ngx](https://github.com/hartlco/henge-ngx) by hartlco, who did the hard part.
 
-Licensed under [GPL-2.0](LICENSE), like Henge. Sarsen is not affiliated with Apple. iPad and Apple Pencil are trademarks of Apple Inc.
+Licensed under [GPL-2.0](LICENSE), like Henge. Toboggan is not affiliated with Apple. iPad and Apple Pencil are trademarks of Apple Inc.
