@@ -80,13 +80,13 @@ What iPadOS lets an app reach decides most of this.
 
 ## Limits to know about
 
-- **Starting needs a helper.** iPadOS lets an app run generated code only after a debugger approves it. We use a connected Mac for that on each cold start. Henge also supports on-iPad helpers such as StikDebug, which we have not tested yet.
+- **Starting needs a helper.** iPadOS lets an app run generated code only after a debugger approves it. We use a connected Mac for that on each cold start. The app can also do it [on the iPad alone](docs/without-the-mac.md), which we have not tried end to end yet.
 - **No App Store.** You sign and install the app yourself. With a free Apple account, the signature lasts 7 days.
 - **Linux pauses in the background.** iPadOS suspends it when you switch to another app, so long jobs belong on the Mac.
 
 ## Roadmap
 
-1. **Start without the Mac.** Test the on-iPad helpers, and warn before the signature runs out.
+1. **Start without the Mac.** Try [the on-iPad helper](docs/without-the-mac.md) for real, and warn before the signature runs out.
 2. **A day out.** Measure battery life, heat and sunlight readability. Make remote sessions reconnect.
 3. **Native feel.** On-screen keyboard, rotation and gestures, tried with real fingers.
 4. **First image.** A read-only system with a separate data disk and safe updates.

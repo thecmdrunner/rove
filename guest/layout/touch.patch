@@ -1,19 +1,31 @@
 diff --git a/src/view/dock_panel.cc b/src/view/dock_panel.cc
-index dc82c94..b351a7d 100644
+index dc82c94..02c1d15 100644
 --- a/src/view/dock_panel.cc
 +++ b/src/view/dock_panel.cc
-@@ -738,9 +738,20 @@ void DockPanel::mouseMoveEvent(QMouseEvent* e) {
+@@ -725,6 +725,11 @@ void DockPanel::mouseMoveEvent(QMouseEvent* e) {
+   const auto x = e->position().x();
+   const auto y = e->position().y();
+ 
++  // Entering starts an animation, and presses are ignored until it ends. A finger has already landed.
++  if (e->source() != Qt::MouseEventNotSynthesized) {
++    isEntering_ = false;
++  }
++
+   if (isEntering_) {
+     // Don't do the parabolic zooming if the mouse is outside the minimized area.
+     // Also don't do the parabolic zooming if the mouse is near the border.
+@@ -738,9 +743,20 @@ void DockPanel::mouseMoveEvent(QMouseEvent* e) {
      return;
    }
  
-+  // A finger does not send an enter event, so nothing has widened the background.
++  // Without that animation, nothing has widened the background yet.
 +  if (isMinimized_ && !isEntering_) {
 +    (isHorizontal() ? backgroundWidth_ : backgroundHeight_) = isHorizontal() ? maxWidth_ : maxHeight_;
 +  }
    updateLayout(x, y);
  }
  
-+// A finger does not send a leave event either, so end the zoom soon after it lifts.
++// A finger does not send a leave event, so end the zoom soon after it lifts.
 +void DockPanel::mouseReleaseEvent(QMouseEvent* e) {
 +  if (e->source() != Qt::MouseEventNotSynthesized) {
 +    QTimer::singleShot(400, this, [this]{ if (!isAnimationActive_) { minimize(); } });
@@ -23,6 +35,27 @@ index dc82c94..b351a7d 100644
  bool DockPanel::checkMouseEnter(int x, int y) {
    int x0, y0;
    if (position_ == PanelPosition::Bottom) {
+@@ -873,6 +889,11 @@ void DockPanel::mousePressEvent(QMouseEvent* e) {
+     return;
+   }
+ 
++  // A finger that lands on the same spot twice sends no move event, so find the item under it here.
++  if (activeItem_ < 0 && e->source() != Qt::MouseEventNotSynthesized) {
++    mouseMoveEvent(e);
++  }
++
+   if (activeItem_ >= 0 && activeItem_ < static_cast<int>(items_.size())) {
+     items_[activeItem_]->maybeResetActiveWindow(e);
+     items_[activeItem_]->mousePressEvent(e);
+@@ -1334,6 +1355,8 @@ void DockPanel::removeTask(void* window) {
+       if (items_[i]->shouldBeRemoved()) {
+         items_.erase(items_.begin() + i);
+         resizeTaskManager();
++      } else {
++        update();  // Clears the indicator of a pinned program.
+       }
+       return;
+     }
 diff --git a/src/view/dock_panel.h b/src/view/dock_panel.h
 index 1a5e1bb..6956a6d 100644
 --- a/src/view/dock_panel.h
