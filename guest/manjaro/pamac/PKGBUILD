@@ -1,0 +1,44 @@
+# Pamac for aarch64. Manjaro publishes it only for x86_64, so this builds Manjaro's own source.
+# One package in place of Manjaro's libpamac, pamac-cli and pamac-gtk.
+pkgname=rove-pamac
+pkgver=12.0.1
+_cli=12.0.0
+pkgrel=1
+pkgdesc='Pamac, the package manager from Manjaro, built for Arch Linux ARM'
+arch=(aarch64)
+url=https://github.com/manjaro/pamac
+license=(GPL-3.0-or-later)
+depends=(appstream archlinux-appstream-data gdk-pixbuf2 git glib2 glibc gtk3 gtk4 json-glib
+    libadwaita libnotify libsoup3 pacman polkit)
+makedepends=(asciidoc gobject-introspection meson vala)
+provides=(libpamac=$pkgver pamac-cli=$_cli pamac-gtk=$pkgver)
+conflicts=(libpamac pamac-cli pamac-gtk)
+backup=(etc/pamac.conf)
+options=(!debug !lto)
+source=("libpamac::git+https://github.com/manjaro/libpamac.git#commit=8e543b2d27a09304f686095392fcb87f98116562"
+    "pamac::git+https://github.com/manjaro/pamac.git#commit=1fc70446ce9f45abf041630335d864b683b4558a"
+    "pamac-cli::git+https://github.com/manjaro/pamac-cli.git#commit=424b2affeb18006f8be2918e7d036ab8d5733f05")
+sha256sums=(SKIP SKIP SKIP)
+
+build() {
+    export CFLAGS+=' -w' # thousands of warnings about the C code that vala writes
+    # The other two look for libpamac through pkg-config, and it is not installed yet.
+    local stage=$srcdir/stage
+    arch-meson libpamac build-lib -Denable-flatpak=false -Denable-snap=false
+    meson compile -C build-lib
+    DESTDIR=$stage meson install -C build-lib --no-rebuild
+    sed -i "s|^prefix=.*|prefix=$stage/usr|" "$stage/usr/lib/pkgconfig/pamac.pc"
+
+    export PKG_CONFIG_PATH=$stage/usr/lib/pkgconfig LD_LIBRARY_PATH=$stage/usr/lib
+    export XDG_DATA_DIRS=$stage/usr/share:/usr/local/share:/usr/share LIBRARY_PATH=$stage/usr/lib CPATH=$stage/usr/include
+    # jemalloc has to be built for the kernel's page size, and Henge's kernel uses 16K pages.
+    arch-meson pamac build-gtk -Djemalloc=false
+    meson compile -C build-gtk
+    arch-meson pamac-cli build-cli
+    meson compile -C build-cli
+}
+
+package() {
+    local dir
+    for dir in build-lib build-gtk build-cli; do DESTDIR=$pkgdir meson install -C "$dir" --no-rebuild; done
+}

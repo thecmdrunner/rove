@@ -1,0 +1,21 @@
+#!/bin/bash
+# rove-theme            print the desktop theme in use and the ones there are
+# rove-theme manjaro    use Manjaro's look (rove-theme rove for Rove's own)
+# Takes effect at the next login. Settings you changed yourself stay as they are.
+set -euo pipefail
+base=/usr/local/share/rove
+now=rove
+if [[ -L $base/theme ]]; then now=$(basename "$(readlink "$base/theme")"); fi
+if (($# == 0)); then
+    echo "In use: $now. Available: rove $(ls "$base/themes" 2>/dev/null | tr '\n' ' ')"
+    exit
+fi
+if [[ $1 == rove ]]; then
+    if [[ -L $base/theme ]]; then sudo unlink "$base/theme"; fi
+elif [[ $1 =~ ^[a-z0-9-]+$ && -d $base/themes/$1 ]]; then
+    sudo ln -sfnT "themes/$1" "$base/theme"
+else
+    echo "There is no theme called $1."
+    exit 1
+fi
+echo "The desktop will use $1 from the next login."
