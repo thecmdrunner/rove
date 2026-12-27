@@ -116,6 +116,13 @@ use_gpu_in_browsers() {
     done
 }
 
+# Chrome raises the priority of the threads that draw and play sound, and lowers that of hidden tabs, so that a busy page
+# does not hold up its video. By default Linux forbids the first, and then Chrome does neither. -10 is the most it asks
+# for. It takes effect at the next login.
+let_apps_draw_first() {
+    echo "$USER - nice -10" | sudo install -Dm644 /dev/stdin /etc/security/limits.d/90-rove.conf
+}
+
 main() {
     ((EUID != 0)) || { echo "Run this as arch, not root."; return 1; }
     sudo -n true
@@ -147,6 +154,7 @@ main() {
         /usr/local/lib/rove/sessions/phosh /usr/local/lib/rove/phoc
     rm -f ~/.config/rove/desktop
     use_gpu_in_browsers
+    let_apps_draw_first
     # The console login on tty1 starts the desktop from this file. Henge's boot overlay does not touch it.
     # henge-session itself stays as it is: the overlay checks its checksum.
     sed -i 's|/usr/local/bin/henge-session|/usr/local/bin/rove-session|' ~/.bash_profile

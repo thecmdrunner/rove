@@ -19,6 +19,7 @@ Linux on the iPad that feels like it belongs there. It runs locally, with no jai
 - Two looks: Rove's own, and [Manjaro's XFCE edition](guest/MANJARO.md).
 - Chromium, Firefox, a terminal, coding agents and Tailscale.
 - Graphics through Metal at the iPad's full resolution, up to 120 Hz. Chrome and Chromium draw on the GPU, with their sandbox on.
+- YouTube at 720p60 drops about 10 of 2,200 frames in the first half minute after a page loads, and close to none after that, in our tests on an M5 iPad Pro.
 - A pointer that moves like the iPad's own, and scrolling with its momentum.
 - A text clipboard shared with iPadOS.
 
@@ -43,7 +44,7 @@ It's a personal project built around that one trip.
 
 | Layer | Plan |
 | --- | --- |
-| iPad app | Rove 0.1.2, in [our fork of henge-ngx](https://github.com/thecmdrunner/henge-ngx/tree/rove). It runs ARM Linux on the iPad's ARM chip, so there is no x86 emulation. |
+| iPad app | Rove 0.1.3, in [our fork of henge-ngx](https://github.com/thecmdrunner/henge-ngx/tree/rove). It runs ARM Linux on the iPad's ARM chip, so there is no x86 emulation. |
 | Kernel | Henge's small Linux kernel, plus the few drivers Rove needs. |
 | System | Arch Linux ARM today. The plan is a read-only image with two copies, so an update can be undone. |
 | Your data | The plan is a separate disk that survives updates and resets. |
