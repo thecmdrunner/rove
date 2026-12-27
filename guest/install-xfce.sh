@@ -63,9 +63,18 @@ use_stock_look() {
 
 # Linux stands still while the app is in the background, and its clock jumps ahead on return. systemd takes a pause of
 # over 3 minutes for a hang and kills its own journald, logind and resolved, so turn that watchdog off for every service.
+# The kernel takes it for a stuck CPU and logs pages of call traces, so turn those off too.
 allow_pauses() {
     printf '[Service]\nWatchdogSec=0\n' | sudo install -Dm644 /dev/stdin /etc/systemd/system/service.d/rove-pause.conf
+    echo 'w /sys/module/rcupdate/parameters/rcu_cpu_stall_suppress - - - - 1' |
+        sudo install -Dm644 /dev/stdin /etc/tmpfiles.d/rove-pause.conf
     sudo systemctl daemon-reload
+}
+
+# Two kernel chores that wake an idle Linux about three times a second for nothing it needs, and a log that may grow to 4 GB.
+save_power() {
+    printf 'vm.compaction_proactiveness = 0\nvm.stat_interval = 10\n' | sudo install -Dm644 /dev/stdin /etc/sysctl.d/60-rove.conf
+    printf '[Journal]\nSystemMaxUse=200M\n' | sudo install -Dm644 /dev/stdin /etc/systemd/journald.conf.d/rove.conf
 }
 
 # Browsers keep their encryption key in the GNOME keyring, which asks for its password after each start. Linux logs in by
@@ -106,6 +115,7 @@ main() {
     fi
 
     allow_pauses
+    save_power
     open_keyring
     mkdir -p ~/.config/rove
     echo xfce > ~/.config/rove/desktop
