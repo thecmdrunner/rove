@@ -18,7 +18,9 @@ Linux on the iPad that feels like it belongs there. It runs locally, with no jai
 - The desktop turns light or dark with the iPad: theme, icons, cursor, wallpaper and terminal.
 - Two looks: Rove's own, and [Manjaro's XFCE edition](guest/MANJARO.md).
 - Chromium, Firefox, a terminal, coding agents and Tailscale.
-- Graphics through Metal, and a text clipboard shared with iPadOS.
+- Graphics through Metal at the iPad's full resolution, up to 120 Hz. Chrome and Chromium draw on the GPU, with their sandbox on.
+- A pointer that moves like the iPad's own, and scrolling with its momentum.
+- A text clipboard shared with iPadOS.
 
 ## Who it's for
 
@@ -41,7 +43,7 @@ It's a personal project built around that one trip.
 
 | Layer | Plan |
 | --- | --- |
-| iPad app | Rove 0.1, in [our fork of henge-ngx](https://github.com/thecmdrunner/henge-ngx/tree/rove). It runs ARM Linux on the iPad's ARM chip, so there is no x86 emulation. |
+| iPad app | Rove 0.1.1, in [our fork of henge-ngx](https://github.com/thecmdrunner/henge-ngx/tree/rove). It runs ARM Linux on the iPad's ARM chip, so there is no x86 emulation. |
 | Kernel | Henge's small Linux kernel, plus the few drivers Rove needs. |
 | System | Arch Linux ARM today. The plan is a read-only image with two copies, so an update can be undone. |
 | Your data | The plan is a separate disk that survives updates and resets. |
@@ -84,6 +86,7 @@ What iPadOS lets an app reach decides most of this.
 
 - **One approval, once.** iPadOS lets an app run generated code only after a paired computer approves it. Rove pairs the iPad with itself, in [three steps](docs/without-the-mac.md). After that it starts Linux by itself, with no Mac. This needs a build signed with a paid Apple account.
 - **No App Store.** You sign and install the app yourself. With a free Apple account, the signature lasts 7 days and the app needs a connected Mac for each start. A paid one lasts up to a year.
+- **Smooth takes power.** An animation at 120 Hz keeps Linux on the fast cores. Low Power Mode caps the screen at 60 Hz. Video is decoded in software.
 - **Linux pauses in the background.** iPadOS suspends it when you switch to another app, so long jobs belong on the Mac.
 
 ## Roadmap
