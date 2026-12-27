@@ -1,0 +1,17 @@
+# Crystal Dock is not packaged for Arch Linux ARM.
+pkgname=crystal-dock
+pkgver=2.16
+pkgrel=2
+pkgdesc="A dock with parabolic zoom for Wayland desktops"
+arch=(aarch64)
+url=https://github.com/dangvd/crystal-dock
+license=(GPL-3.0-or-later)
+depends=(qt6-base layer-shell-qt wayland)
+makedepends=(cmake git)
+options=(!debug)
+source=("git+$url.git#commit=7a34e96f3a0abb55bc842a266bd152f59bcdee14" touch.patch)
+sha256sums=(SKIP 1ada83b7277426c8d5af19bcd49d3bafd97daebacdc3c91e790364acbd58c378)
+prepare() { patch -d crystal-dock -p1 < touch.patch; } # end the zoom when a finger lifts
+# Without a number, make starts every job at once and runs out of memory.
+build() { cmake -S crystal-dock/src -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel 4; }
+package() { DESTDIR=$pkgdir cmake --install build; }

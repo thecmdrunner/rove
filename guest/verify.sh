@@ -19,7 +19,7 @@ case $want in
     phosh) runs compositor '([^ ]*ld-linux[^ ]* .* )?([^ ]*/)?phoc( .*)?'; runs shell '([^ ]*/)?phosh( .*)?' ;;
 esac
 runs henge-helper '([^ ]*/)?henge-helper( .*)?'
-check clipboard bash -o pipefail -c 'old=$(wl-paste -n -t text 2>/dev/null); m=rove-$RANDOM; wl-copy "$m"; sleep .3; got=$(wl-paste -n); printf %s "$old" | wl-copy; [ "$got" = "$m" ] && echo "round trip"'
+check clipboard bash -o pipefail -c 'old=$(wl-paste -n -t text 2>/dev/null); m=rove-$RANDOM; wl-copy "$m" >/dev/null 2>&1; sleep .3; got=$(wl-paste -n); printf %s "$old" | wl-copy >/dev/null 2>&1; [ "$got" = "$m" ] && echo "round trip"'
 check screenshot bash -o pipefail -c 'f=~/Shared/rove-screen.png; rm -f $f; grim $f && file -b $f'
 check gpu bash -o pipefail -c 'vulkaninfo --summary 2>/dev/null | grep -m1 "deviceName.*Apple"'
 check network curl -fsS -m 15 -o /dev/null -w 'HTTP %{http_code} in %{time_total}s' https://archlinux.org

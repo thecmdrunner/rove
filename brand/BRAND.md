@@ -46,7 +46,7 @@ Both are under the SIL Open Font License 1.1. The files and licences are in `fon
 
 ## Shape
 
-Buttons are pills. Fields and menus use a 12 px radius, cards and windows 20 px, large sheets 28 px. Surfaces are flat: use a lighter or darker step before a shadow. Spacing follows 4, 8, 12, 16, 24, 32, 48, 64, 96.
+Buttons are pills. Fields and menus use a 12 px radius, cards 20 px, windows 6 px, large sheets 28 px. Surfaces are flat: use a lighter or darker step before a shadow. Spacing follows 4, 8, 12, 16, 24, 32, 48, 64, 96.
 
 ## Motion
 
@@ -69,7 +69,7 @@ cp xfce4-terminal/colorschemes/* /usr/share/xfce4/terminal/colorschemes/
 Set the GTK theme and the labwc theme to `Rove` or `Rove-light`, and the interface font to Schibsted Grotesk 11. Rounded windows are a labwc setting, not a theme one, so add this to `rc.xml`:
 
 ```xml
-<theme><name>Rove</name><cornerRadius>20</cornerRadius></theme>
+<theme><name>Rove</name><cornerRadius>6</cornerRadius></theme>
 ```
 
 GTK 3 is the main target, built on Adwaita. Plain GTK 4 apps are covered too. libadwaita apps ignore themes by design.

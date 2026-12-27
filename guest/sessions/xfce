@@ -4,22 +4,32 @@
 if [[ ${1:-} == desktop ]]; then
     # labwc skips this step on a headless output, and portals and D-Bus services need WAYLAND_DISPLAY.
     dbus-update-activation-environment --systemd --all
-    henge-helper & # top bar, clipboard sync, Shared folder, shutdown
+    # Clipboard sync, battery, iPad controls. Rove's own copy leaves out the bar; install-layout.sh builds it.
+    if [[ -x /usr/local/lib/rove/henge-helper ]]; then /usr/local/lib/rove/henge-helper --no-bar & else henge-helper & fi
     exec xfce4-session
 fi
 share=/usr/local/share/rove/xfce
 theme=/usr/local/share/rove/theme
+layout=/usr/local/share/rove/layout
 export XDG_CURRENT_DESKTOP=XFCE XDG_SESSION_DESKTOP=xfce DESKTOP_SESSION=xfce XDG_MENU_PREFIX=xfce-
-# Rove's XFCE defaults. A theme layer in $theme goes over them, setting by setting.
-# Anything changed in Settings is saved in ~/.config/xfce4 and wins over both.
-export XDG_CONFIG_DIRS=$theme/xdg:$share/xdg:/etc/xdg
+# Rove's XFCE defaults. A theme goes over them, setting by setting, and the panel and dock layout over that.
+# Anything changed in Settings is saved in ~/.config/xfce4 and wins over all of them.
+export XDG_CONFIG_DIRS=$layout/xdg:$theme/xdg:$share/xdg:/etc/xdg
 systemctl --user stop xfconfd.service # it may still hold the previous desktop's environment
 dbus-update-activation-environment --systemd --all
 # ~/.config/labwc belongs to the recovery desktop. Put your own window settings in ~/.config/rove/labwc.
 for config in "$HOME/.config/rove/labwc" "$theme/labwc" "$share/labwc"; do
     if [[ -e $config/rc.xml ]]; then break; fi
 done
+# rove-appearance changes this copy when the iPad turns light or dark.
+running=$XDG_RUNTIME_DIR/rove-labwc
+rm -rf "$running"
+cp -rL "$config" "$running"
+if [[ -x /usr/local/lib/rove/appearance ]]; then
+    /usr/local/lib/rove/appearance --login
+    XCURSOR_THEME=$(sed -n 's/^XCURSOR_THEME=//p' "$running/environment")
+fi
 # The patched wlroots resizes the output itself. henge-display --watch is for Hyprland and
 # would take the resize events away from labwc.
 exec /usr/lib/ld-linux-aarch64.so.1 --library-path /usr/local/lib/henge /usr/bin/labwc \
-    --config-dir "$config" --session "$(realpath "$0") desktop"
+    --config-dir "$running" --session "$(realpath "$0") desktop"

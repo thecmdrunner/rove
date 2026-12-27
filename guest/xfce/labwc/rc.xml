@@ -3,7 +3,7 @@
   <core><decoration>server</decoration></core>
   <theme>
     <name>Rove</name>
-    <cornerRadius>20</cornerRadius>
+    <cornerRadius>6</cornerRadius>
     <font name="Schibsted Grotesk" size="11"/>
     <titlebar><layout>icon:iconify,max,close</layout></titlebar>
   </theme>

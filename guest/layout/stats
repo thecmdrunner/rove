@@ -1,0 +1,26 @@
+#!/bin/bash
+# Network speed, CPU and memory for the panel. The panel runs it every two seconds, so it starts no other program.
+state=$XDG_RUNTIME_DIR/rove-stats
+read -r _ user nice sys idle wait irq soft steal _ < /proc/stat
+total=$((user + nice + sys + idle + wait + irq + soft + steal)) rest=$((idle + wait))
+down=0 up=0
+while read -r name rx _ _ _ _ _ _ _ tx _; do
+    [[ $name == *: && $name != lo: ]] && ((down += rx, up += tx))
+done < /proc/net/dev
+while read -r key value _; do
+    case $key in MemTotal:) ram=$value ;; MemAvailable:) free=$value; break ;; esac
+done < /proc/meminfo
+now=${EPOCHREALTIME/[.,]/}
+read -r then total0 rest0 down0 up0 2>/dev/null < "$state" || { then=$now total0=$total rest0=$rest down0=$down up0=$up; }
+echo "$now $total $rest $down $up" > "$state"
+
+speed() { # bytes, microseconds: five characters and a unit
+    local rate=$(($2 > 0 && $1 > 0 ? $1 * 1000000 / $2 : 0))
+    if ((rate < 1024000)); then printf '%5d KB/s' $(((rate + 512) / 1024))
+    else printf '%3d.%d MB/s' $((rate / 1048576)) $((rate % 1048576 * 10 / 1048576)); fi
+}
+busy=$((total > total0 ? 100 - 100 * (rest - rest0) / (total - total0) : 0))
+((busy < 0)) && busy=0
+printf "<txt><span font_family='monospace' size='7600' line_height='0.95'>↑%s  CPU  RAM\n↓%s %3d%% %3d%%</span></txt>\n" \
+    "$(speed $((up - up0)) $((now - then)))" "$(speed $((down - down0)) $((now - then)))" "$busy" $((100 * (ram - free) / ram))
+echo "<tool>Upload and download speed, processor and memory. Tap for the task manager.</tool><txtclick>xfce4-taskmanager</txtclick>"

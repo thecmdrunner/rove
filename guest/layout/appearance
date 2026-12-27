@@ -1,0 +1,64 @@
+#!/bin/bash
+# rove-appearance light|dark    keep the desktop light or dark
+# rove-appearance auto          follow the iPad (the default)
+# henge-helper calls it with --ipad light|dark at login and whenever the iPad changes.
+# It writes ordinary XFCE settings, so a change you make in Settings stays until the next switch.
+set -uo pipefail
+share=/usr/local/share/rove
+choice=${XDG_CONFIG_HOME:-$HOME/.config}/rove/appearance   # auto, light or dark
+applied=${XDG_STATE_HOME:-$HOME/.local/state}/rove/appearance
+ipad=$XDG_RUNTIME_DIR/rove-ipad-appearance
+wm=$XDG_RUNTIME_DIR/rove-labwc   # the copy of the window settings that labwc runs from
+mkdir -p "${choice%/*}" "${applied%/*}"
+
+case ${1:-} in
+    --ipad) echo "$2" > "$ipad" ;;
+    light | dark | auto) echo "$1" > "$choice" ;;
+    --login) ;;
+    *) sed -n '2,3s/^# //p' "$0"; exit 2 ;;
+esac
+mode=$(cat "$choice" 2>/dev/null || echo auto)
+if [[ $mode == auto ]]; then mode=$(cat "$ipad" 2>/dev/null || cut -d' ' -f1 "$applied" 2>/dev/null || echo dark); fi
+[[ $mode == light ]] || mode=dark
+
+. "$share/layout/appearance.conf"
+if [[ -r $share/theme/appearance.conf ]]; then . "$share/theme/appearance.conf"; fi
+get() { local name=${mode}_$1; echo "${!name}"; }
+
+windows() {
+    [[ -f $wm/rc.xml ]] || return 0
+    sed -i "/<theme>/,/<\/theme>/s|<name>[^<]*</name>|<name>$(get wm)</name>|" "$wm/rc.xml"
+    { grep -v '^XCURSOR_THEME=' "$wm/environment" 2>/dev/null; echo "XCURSOR_THEME=$(get cursor)"; } > "$wm/environment.new"
+    mv "$wm/environment.new" "$wm/environment"
+}
+windows
+if [[ ${1:-} == --login ]]; then exit; fi   # labwc is about to start and nothing else runs yet
+
+now="$mode $(get gtk) $(get wm) $(get icons) $(get cursor) $(get wallpaper) $(get terminal)"
+if [[ $now == "$(cat "$applied" 2>/dev/null)" ]]; then exit; fi
+set_to() { xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4"; } # channel, property, type, value
+kill -HUP "$LABWC_PID"
+set_to xsettings /Net/ThemeName string "$(get gtk)"
+set_to xsettings /Net/IconThemeName string "$(get icons)"
+set_to xsettings /Gtk/CursorThemeName string "$(get cursor)"
+set_to xfce4-panel /panels/dark-mode bool "$([[ $mode == dark ]] && echo true || echo false)"
+# Browsers and GTK 4 apps ask the desktop portal, which reads this.
+gsettings set org.gnome.desktop.interface color-scheme "prefer-$mode"
+gsettings set org.gnome.desktop.interface gtk-theme "$(get gtk)"
+gsettings set org.gnome.desktop.interface icon-theme "$(get icons)"
+gsettings set org.gnome.desktop.interface cursor-theme "$(get cursor)"
+for property in $(xfconf-query -c xfce4-desktop -l | grep '/last-image$'); do
+    set_to xfce4-desktop "$property" string "$(get wallpaper)"
+done
+# ColorForeground=#fff in a colour scheme is color-foreground in the terminal's settings.
+sed -nE '/^(Color|TabActivityColor)/{ s/([a-z])([A-Z])/\1-\2/g; s/^([^=]*)=/\L\1 /p }' "$(get terminal)" 2>/dev/null |
+    while read -r key value; do
+        case $value in TRUE | FALSE) set_to xfce4-terminal "/$key" bool "${value,,}" ;; *) set_to xfce4-terminal "/$key" string "$value" ;; esac
+    done
+dock=${XDG_CONFIG_HOME:-$HOME/.config}/crystal-dock/XFCE/appearance.conf
+if [[ -f $dock ]]; then # the dock reads its colours only when it starts
+    pkill -x crystal-dock && sleep 0.5
+    sed -i "s/^backgroundColor2D=.*/backgroundColor2D=$([[ $mode == dark ]] && echo '#c0181f22' || echo '#c0f0f5f4')/" "$dock"
+    setsid /usr/local/lib/rove/dock > /dev/null 2>&1 &
+fi
+echo "$now" > "$applied"

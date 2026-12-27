@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Dock
+Exec=/usr/local/lib/rove/dock
+Icon=crystal-dock
+OnlyShowIn=XFCE;

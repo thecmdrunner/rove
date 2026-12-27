@@ -1,0 +1,7 @@
+#!/bin/bash
+# Starts the dock, with Rove's setup the first time. Right-click the dock to change it.
+config=${XDG_CONFIG_HOME:-$HOME/.config}/crystal-dock/${XDG_CURRENT_DESKTOP%%:*}
+if [[ ! -e $config/panel_1.conf ]]; then
+    mkdir -p "$config" && cp /usr/local/share/rove/layout/crystal-dock/*.conf "$config/"
+fi
+exec crystal-dock

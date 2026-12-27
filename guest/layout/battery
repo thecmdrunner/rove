@@ -1,0 +1,6 @@
+#!/bin/bash
+# The iPad's battery for the panel. henge-helper --no-bar writes the file.
+read -r level charging _ 2>/dev/null < "$XDG_RUNTIME_DIR/henge-status" || exit 0
+icon=battery-level-$((level / 10 * 10))
+if ((level == 100 && charging)); then icon+=-charged; elif ((charging)); then icon+=-charging; fi
+echo "<icon>$icon-symbolic</icon><txt><span size='10000'> $level%</span></txt><tool>iPad battery: $level%$( ((charging)) && echo ', plugged in')</tool>"
