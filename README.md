@@ -8,8 +8,11 @@ Linux on the iPad that feels like it belongs there. It runs locally, with no jai
 
 > **Status: early, and it runs.** An M5 iPad Pro runs Rove's XFCE desktop today, with touch, a dock and light and dark modes. It is set up by hand, on top of a Linux system that Omarchy installed. There is no ready-made image yet.
 
+![Rove's start screen: an orange sun behind teal waves, the words Linux is ready, and a Start button](docs/start.png)
+
 ## What works today
 
+- One app, one screen: install Linux, start it, shut it down.
 - A real desktop with ordinary, overlapping windows. No tiling.
 - Touch reaches Linux as real touches, up to three fingers at once. A tap with four opens the app's own controls.
 - A dock for apps, and a panel with network speed, processor, memory, sound, battery and time.
@@ -39,7 +42,7 @@ It's a personal project built around that one trip.
 
 | Layer | Plan |
 | --- | --- |
-| iPad app | henge-ngx, through [our fork](https://github.com/thecmdrunner/henge-ngx). It runs ARM Linux on the iPad's ARM chip, so there is no x86 emulation. |
+| iPad app | Rove 0.1, in [our fork of henge-ngx](https://github.com/thecmdrunner/henge-ngx/tree/rove). It runs ARM Linux on the iPad's ARM chip, so there is no x86 emulation. |
 | Kernel | Henge's small Linux kernel, plus the few drivers Rove needs. |
 | System | Arch Linux ARM today. The plan is a read-only image with two copies, so an update can be undone. |
 | Your data | The plan is a separate disk that survives updates and resets. |
@@ -51,7 +54,7 @@ Both desktops draw through wlroots 0.20, which Henge already patches to reach Me
 
 ## Set it up
 
-You need henge-ngx from [our fork](https://github.com/thecmdrunner/henge-ngx) (branch `rove`) on the iPad, with its Omarchy system installed. Copy `guest` and `brand` into Linux, then run these there as `arch`:
+Build the Rove app from [our fork](https://github.com/thecmdrunner/henge-ngx/tree/rove#building), open it and tap **Install**. That installs Omarchy, which the steps below turn into Rove's desktop. Copy `guest` and `brand` into Linux, then run these there as `arch`:
 
 ```sh
 guest/install-xfce.sh       # the desktop
@@ -81,7 +84,7 @@ What iPadOS lets an app reach decides most of this.
 ## Limits to know about
 
 - **Starting needs a helper.** iPadOS lets an app run generated code only after a debugger approves it. We use a connected Mac for that on each cold start. The app can also do it [on the iPad alone](docs/without-the-mac.md), which we have not tried end to end yet.
-- **No App Store.** You sign and install the app yourself. With a free Apple account, the signature lasts 7 days.
+- **No App Store.** You sign and install the app yourself. With a free Apple account, the signature lasts 7 days and the app can't start Linux by itself. A paid one lasts up to a year.
 - **Linux pauses in the background.** iPadOS suspends it when you switch to another app, so long jobs belong on the Mac.
 
 ## Roadmap

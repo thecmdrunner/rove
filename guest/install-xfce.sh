@@ -61,6 +61,28 @@ use_stock_look() {
     sudo sed -i 's|/usr/share/backgrounds/rove/dark.png|/usr/share/backgrounds/xfce/xfce-blue.jpg|' "$xfconf/xfce4-desktop.xml"
 }
 
+# Linux stands still while the app is in the background, and its clock jumps ahead on return. systemd takes a pause of
+# over 3 minutes for a hang and kills its own journald, logind and resolved, so turn that watchdog off for every service.
+allow_pauses() {
+    printf '[Service]\nWatchdogSec=0\n' | sudo install -Dm644 /dev/stdin /etc/systemd/system/service.d/rove-pause.conf
+    sudo systemctl daemon-reload
+}
+
+# Browsers keep their encryption key in the GNOME keyring, which asks for its password after each start. Linux logs in by
+# itself, so nothing can unlock it silently. A keyring without a password never asks. An existing locked one is set aside.
+open_keyring() {
+    local dir=~/.local/share/keyrings old
+    old=$dir/Default_Keyring.keyring
+    if [[ -f $old ]] && head -1 "$old" | grep -aqx '\[keyring\]'; then return 0; fi
+    systemctl --user stop gnome-keyring-daemon.socket gnome-keyring-daemon.service 2>/dev/null || true
+    pkill -u "$USER" -x gnome-keyring-d || true
+    mkdir -p "$dir" && chmod 700 "$dir"
+    if [[ -f $old ]]; then mv "$old" ~/.local/share/Default_Keyring.locked; fi
+    printf '[keyring]\ndisplay-name=Default Keyring\nctime=0\nmtime=0\nlock-on-idle=false\nlock-after=false\n' > "$old"
+    chmod 600 "$old"
+    printf Default_Keyring > "$dir/default"
+}
+
 main() {
     ((EUID != 0)) || { echo "Run this as arch, not root."; return 1; }
     sudo -n true
@@ -83,6 +105,8 @@ main() {
         sudo sed -i '/^\[options\]/a # Henge has a patched build of these. See Rove guest/README.md.\nIgnorePkg = labwc wlroots0.20' /etc/pacman.conf
     fi
 
+    allow_pauses
+    open_keyring
     mkdir -p ~/.config/rove
     echo xfce > ~/.config/rove/desktop
     # The console login on tty1 starts the desktop from this file. Henge's boot overlay does not touch it.
