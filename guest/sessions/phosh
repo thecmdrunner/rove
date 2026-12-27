@@ -1,0 +1,35 @@
+#!/bin/bash
+# Phosh on Henge's display. rove-session sets up Henge's environment and runs
+# this. Phoc then runs it again with --inside, once its Wayland socket is live.
+set -eu
+phoc=/usr/local/lib/rove/phoc/bin/phoc
+
+if [[ ${1:-} == --inside ]]; then
+    # Henge's helper syncs the clipboard and frees the GPU slots of crashed apps.
+    # Rove's copy has no bar. Without it, start Henge's after Phosh, so that its bar
+    # goes below Phosh's and does not cover the edge that opens the quick settings.
+    (
+        for _ in {1..120}; do
+            if systemctl --user -q is-active mobi.phosh.Shell.service; then break; fi
+            sleep 0.5
+        done
+        if [[ ! -r /dev/henge-helper ]]; then exit; fi
+        if [[ -x /usr/local/lib/rove/henge-helper ]]; then exec /usr/local/lib/rove/henge-helper --no-bar; fi
+        exec henge-helper
+    ) &
+    exec gnome-session --session=phosh
+fi
+
+export XDG_CURRENT_DESKTOP=Phosh:GNOME XDG_SESSION_DESKTOP=phosh XDG_SESSION_TYPE=wayland
+# Henge's patched wlroots takes the size and the 2x scale from the iPad.
+export WLR_BACKENDS=${WLR_BACKENDS:-headless,libinput} WLR_RENDERER=pixman WLR_HEADLESS_OUTPUTS=1 WLR_NO_HARDWARE_CURSORS=1
+# Only Hyprland needs this. Phoc reads Henge's surfaces directly.
+unset HENGE_VK_COPY
+# Omarchy selects Fcitx for text input. Phosh's keyboard uses Wayland. GNOME's
+# session replaces the Qt and X11 settings itself.
+export INPUT_METHOD='' SDL_IM_MODULE=''
+
+status=0
+"$phoc" -v -S -E "$0 --inside" || status=$?
+henge-helper --disconnect || true
+exit "$status"

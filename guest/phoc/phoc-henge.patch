@@ -1,0 +1,95 @@
+--- a/src/output.c
++++ b/src/output.c
+@@ -25,8 +25,11 @@
+ #include <stdbool.h>
+ #include <stdlib.h>
+ #include <time.h>
++#include <unistd.h>
+ #include <wlr/backend/drm.h>
++#include <wlr/backend/headless.h>
+ #include <wlr/config.h>
++#include <wlr/render/pixman.h>
+ #include <wlr/render/swapchain.h>
+ #include <wlr/types/wlr_compositor.h>
+ #include <wlr/types/wlr_gamma_control_v1.h>
+@@ -97,6 +100,25 @@
+                                           PhocSurfaceIterator  iterator,
+                                           void                *user_data,
+                                           gboolean             visible_only);
++
++/* Added to the bundled wlroots by Henge's patch. Sends the rest of the render pass to the host. */
++void henge_begin_output (struct wlr_render_pass *pass, bool capture, uint32_t width, uint32_t height);
++
++
++/* On an iPad running Henge the host displays the headless output. It owns the output's mode and
++ * scale, and only sees what goes through henge_begin_output (). */
++static gboolean
++is_henge_output (struct wlr_output *wlr_output)
++{
++  static int has_device = -1;
++
++  if (has_device < 0)
++    has_device = access ("/dev/henge-metal", R_OK | W_OK) == 0;
++
++  return has_device && wlr_output_is_headless (wlr_output) &&
++    wlr_renderer_is_pixman (wlr_output->renderer);
++}
++
+ 
+ typedef struct {
+   PhocAnimatable    *animatable;
+@@ -583,7 +605,7 @@
+   wlr_output_state_set_damage (&pending, &priv->damage_ring.current);
+ 
+   /* Check if we can delegate the fullscreen surface to the output */
+-  if (self->fullscreen_view)
++  if (self->fullscreen_view && !is_henge_output (wlr_output))
+     scanned_out = scan_out_fullscreen_view (self, self->fullscreen_view, &pending);
+ 
+   if (scanned_out)
+@@ -600,6 +622,13 @@
+   if (!render_pass) {
+     wlr_buffer_unlock (buffer);
+     goto out;
++  }
++
++  if (is_henge_output (wlr_output)) {
++    henge_begin_output (render_pass,
++                        wlr_output->attach_render_locks > 0,
++                        wlr_output->width,
++                        wlr_output->height);
+   }
+ 
+   pixman_region32_init (&buffer_damage);
+@@ -766,6 +795,9 @@
+ phoc_output_compute_scale (PhocOutput *self, struct wlr_output_state *pending)
+ {
+   int32_t width = 0, height = 0;
++
++  if (is_henge_output (self->wlr_output))
++    return self->wlr_output->scale;
+ 
+   if (!self->wlr_output->phys_width || !self->wlr_output->phys_height) {
+     g_message ("Output '%s' has invalid physical size, "
+@@ -1058,7 +1090,9 @@
+ 
+   output_config = phoc_config_get_output (config, self);
+   /* Restore old output state if any */
+-  if (output_config) {
++  if (is_henge_output (self->wlr_output)) {
++    output_config = NULL;
++  } else if (output_config) {
+     phoc_output_config_dump (output_config, "Config file ");
+   } else {
+     const char *identifier = phoc_output_get_identifier (self);
+@@ -1953,7 +1987,9 @@
+     oc->mode.refresh_rate = head->state.custom_mode.refresh / 1000.0;
+   }
+ 
+-  oc->transform = head->state.transform;
++  /* The iPad rotates the picture itself */
++  oc->transform = is_henge_output (self->wlr_output) ?
++    WL_OUTPUT_TRANSFORM_NORMAL : head->state.transform;
+   oc->scale = adjust_frac_scale (head->state.scale);
+   oc->scale_filter = priv->scale_filter;
+ 
