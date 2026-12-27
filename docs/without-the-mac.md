@@ -20,7 +20,7 @@ iPadOS lets an app run Linux only after a debugger approves it. The app has a he
 6. Tap **It's connected**, then **Check setup**, then **Enable JIT**. The first check downloads a file from Apple.
 7. In the app's **Settings**, under **JIT**, turn on **Turn on JIT when henge-ngx opens**.
 
-Clash Mi is a VPN app made by someone else. It is only here because the helper has to reach the iPad through a local address. [The profile](https://github.com/thecmdrunner/henge-ngx/blob/rove/docs/loopback.yaml) has no server: other traffic goes straight out.
+Clash Mi is a third-party VPN app from Supernova Nebula LLC, with [public source code](https://github.com/KaringX/clashmi). While it is on, the iPad's traffic passes through it, so decide whether you trust it. If you don't, keep starting Rove from the Mac. It is only here because the helper has to reach the iPad through a local address. [The profile](https://github.com/thecmdrunner/henge-ngx/blob/rove/docs/loopback.yaml) has no server: other traffic goes straight out.
 
 ## Each time
 
