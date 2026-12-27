@@ -43,7 +43,7 @@ It's a personal project built around that one trip.
 
 | Layer | Plan |
 | --- | --- |
-| iPad app | Rove 0.1.1, in [our fork of henge-ngx](https://github.com/thecmdrunner/henge-ngx/tree/rove). It runs ARM Linux on the iPad's ARM chip, so there is no x86 emulation. |
+| iPad app | Rove 0.1.2, in [our fork of henge-ngx](https://github.com/thecmdrunner/henge-ngx/tree/rove). It runs ARM Linux on the iPad's ARM chip, so there is no x86 emulation. |
 | Kernel | Henge's small Linux kernel, plus the few drivers Rove needs. |
 | System | Arch Linux ARM today. The plan is a read-only image with two copies, so an update can be undone. |
 | Your data | The plan is a separate disk that survives updates and resets. |
@@ -86,7 +86,7 @@ What iPadOS lets an app reach decides most of this.
 
 - **One approval, once.** iPadOS lets an app run generated code only after a paired computer approves it. Rove pairs the iPad with itself, in [three steps](docs/without-the-mac.md). After that it starts Linux by itself, with no Mac. This needs a build signed with a paid Apple account.
 - **No App Store.** You sign and install the app yourself. With a free Apple account, the signature lasts 7 days and the app needs a connected Mac for each start. A paid one lasts up to a year.
-- **Smooth takes power.** An animation at 120 Hz keeps Linux on the fast cores. Low Power Mode caps the screen at 60 Hz. Video is decoded in software.
+- **Smooth takes power.** An animation at 120 Hz keeps Linux on the fast cores. Turn on **Optimize battery** in Rove's settings, or the iPad's Low Power Mode, to stay at 60 Hz. Video is decoded in software.
 - **Linux pauses in the background.** iPadOS suspends it when you switch to another app, so long jobs belong on the Mac.
 
 ## Roadmap
