@@ -129,6 +129,10 @@ main() {
     save_power
     open_keyring
     keep_power_key
+    # An earlier version could switch to a second desktop.
+    sudo rm -rf /usr/share/applications/rove-switch-{phosh,xfce}.desktop /usr/local/bin/rove-desktop \
+        /usr/local/lib/rove/sessions/phosh /usr/local/lib/rove/phoc
+    rm -f ~/.config/rove/desktop
     # The console login on tty1 starts the desktop from this file. Henge's boot overlay does not touch it.
     # henge-session itself stays as it is: the overlay checks its checksum.
     sed -i 's|/usr/local/bin/henge-session|/usr/local/bin/rove-session|' ~/.bash_profile

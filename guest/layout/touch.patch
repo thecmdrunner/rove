@@ -1,5 +1,5 @@
 diff --git a/src/model/application_menu_config.cc b/src/model/application_menu_config.cc
-index 6141981..cdde1b9 100644
+index 6141981..ab91450 100644
 --- a/src/model/application_menu_config.cc
 +++ b/src/model/application_menu_config.cc
 @@ -78,8 +78,8 @@ QStringList ApplicationMenuConfig::getEntryDirs() {
@@ -12,16 +12,26 @@ index 6141981..cdde1b9 100644
    }
    for (const auto& dir : dataDirs) {
      entryDirs.append(dir + "/applications");
-@@ -191,6 +191,13 @@ bool ApplicationMenuConfig::loadEntry(const QString &file) {
+@@ -126,6 +126,7 @@ void ApplicationMenuConfig::clearEntries() {
+     category.entries.clear();
+   }
+   entries_.clear();
++  commands_.clear();
+   shortAppIds_.clear();
+   wmClasses_.clear();
+   names_.clear();
+@@ -191,6 +192,15 @@ bool ApplicationMenuConfig::loadEntry(const QString &file) {
        if (!shortCommand.empty()) {
          commands_[shortCommand] = entry;
        }
 +      // The short command of every xfce4-something is xfce4, but its windows have the whole name.
 +      const auto program = command.section(' ', 0, 0).section('/', -1).toLower().toStdString();
-+      if (command.contains(' ')) {
-+        commands_.emplace(program, entry);
-+      } else {
-+        commands_[program] = entry;
++      if (!newEntry.hidden && !program.empty()) {
++        if (command.contains(' ')) {
++          commands_.emplace(program, entry);
++        } else {
++          commands_[program] = entry;
++        }
 +      }
        const auto wmClass =
            desktopFile.wmClass().toLower().simplified().replace(" ", "").toStdString();
