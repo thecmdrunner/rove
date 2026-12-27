@@ -5,7 +5,7 @@
   <core><decoration>server</decoration></core>
   <theme>
     <name>Rove-Matcha-sea</name>
-    <icon>Papirus-Maia</icon>
+    <icon>Papirus</icon>
     <cornerRadius>2</cornerRadius>
     <dropShadows>yes</dropShadows>
     <font name="Noto Sans" size="10"/>
@@ -14,7 +14,7 @@
   <placement><policy>center</policy></placement>
   <focus><followMouse>no</followMouse><raiseOnFocus>no</raiseOnFocus></focus>
   <!-- Short names: under Wayland the panel shows them as text instead of small previews. -->
-  <desktops><names><name>1</name><name>2</name></names></desktops>
+  <desktops number="2" prefix=""/>
   <resize><cornerRange>24</cornerRange></resize>
   <keyboard>
     <default/>

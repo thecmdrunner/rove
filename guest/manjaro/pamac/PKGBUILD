@@ -25,7 +25,7 @@ build() {
     # The other two look for libpamac through pkg-config, and it is not installed yet.
     local stage=$srcdir/stage
     arch-meson libpamac build-lib -Denable-flatpak=false -Denable-snap=false
-    meson compile -C build-lib
+    meson compile -j4 -C build-lib # all cores at once can run the iPad out of memory
     DESTDIR=$stage meson install -C build-lib --no-rebuild
     sed -i "s|^prefix=.*|prefix=$stage/usr|" "$stage/usr/lib/pkgconfig/pamac.pc"
 
@@ -33,9 +33,9 @@ build() {
     export XDG_DATA_DIRS=$stage/usr/share:/usr/local/share:/usr/share LIBRARY_PATH=$stage/usr/lib CPATH=$stage/usr/include
     # jemalloc has to be built for the kernel's page size, and Henge's kernel uses 16K pages.
     arch-meson pamac build-gtk -Djemalloc=false
-    meson compile -C build-gtk
+    meson compile -j4 -C build-gtk
     arch-meson pamac-cli build-cli
-    meson compile -C build-cli
+    meson compile -j4 -C build-cli
 }
 
 package() {

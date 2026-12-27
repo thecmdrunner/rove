@@ -23,10 +23,10 @@ done
 
 # From Manjaro. All of them hold only data or scripts, no x86 programs.
 from_manjaro=(manjaro-xfce-settings manjaro-base-skel manjaro-icons matcha-gtk-theme papirus-maia-icon-theme
-    breeze-cursors5 xcursor-simpleandsoft illyria-wallpaper manjaro-wallpapers-18.0 kvantum-theme-matcha
+    breeze-cursors5 illyria-wallpaper manjaro-wallpapers-18.0 kvantum-theme-matcha
     manjaro-zsh-config ttf-meslo-nerd-font-powerlevel10k manjaro-hello menulibre)
 # From Arch Linux ARM: what those need, then the edition's small apps.
-from_arch=(noto-fonts noto-fonts-emoji ttf-hack-nerd papirus-icon-theme kvantum kvantum-qt5 qt5ct qt6ct xcape
+from_arch=(noto-fonts noto-fonts-emoji ttf-hack-nerd papirus-icon-theme breeze-cursors kvantum kvantum-qt5 qt5ct qt6ct xcape
     zsh zsh-autosuggestions zsh-completions zsh-history-substring-search zsh-syntax-highlighting
     mousepad ristretto evince parole audacious engrampa galculator gcolor3 catfish mugshot htop inxi
     tumbler ffmpegthumbnailer poppler-glib thunar-archive-plugin thunar-media-tags-plugin thunar-volman
@@ -62,7 +62,7 @@ need() { # NAME FUNCTION: a step that later ones depend on
 preflight() {
     ((EUID != 0)) || { echo "Run this as arch, not root."; return 1; }
     [[ $(uname -m) == aarch64 ]] || { echo "This is for the aarch64 guest."; return 1; }
-    grep -q '^theme=/usr/local/share/rove/theme' /usr/local/lib/rove/sessions/xfce 2>/dev/null ||
+    grep -q '/usr/local/share/rove/theme' /usr/local/lib/rove/sessions/xfce 2>/dev/null ||
         { echo "Run the current install-xfce.sh first."; return 1; }
     sudo -n true
     fingerprint > "$tmp/before"
@@ -192,13 +192,12 @@ manjaro_packages() {
 }
 
 defaults() {
-    local titlebar=/usr/local/share/themes/Rove-Matcha-sea/labwc
     sudo python3 "$here/manjaro/make-defaults.py" /etc/skel "$layer/xdg"
     sudo install -Dm644 -t "$layer/xdg" "$here/manjaro/mimeapps.list"
     sudo install -Dm644 -t "$layer/labwc" "$here"/manjaro/labwc/{rc.xml,environment}
-    sudo install -Dm644 -t "$layer" "$here/manjaro/path.zsh"
-    sudo install -Dm644 -t "$titlebar" "$here/manjaro/labwc/themerc"
-    sudo python3 "$here/manjaro/make-titlebar.py" "$titlebar"
+    sudo install -Dm644 -t "$layer" "$here"/manjaro/{path.zsh,appearance.conf}
+    sudo install -Dm644 -t "$layer/terminal" "$here"/manjaro/terminal/{dark,light}.theme
+    sudo python3 "$here/manjaro/make-titlebar.py" "$here/manjaro/labwc/themerc" /usr/local/share/themes
     # A second run keeps the theme the user chose.
     if [[ ! -e /usr/local/bin/rove-theme ]]; then sudo ln -sfnT themes/manjaro "$base/theme"; fi
     sudo install -Dm755 "$here/manjaro/rove-theme" /usr/local/bin/rove-theme
@@ -234,7 +233,11 @@ verify() {
     fi
     pacman -T "${from_arch[@]}" "${from_manjaro[@]}" zsh-theme-powerlevel10k || { echo "These packages are missing."; bad=1; }
     wallpaper=$(xmllint --xpath 'string(//property[@name="monitorHEADLESS-1"]//property[@name="last-image"]/@value)' "$xfconf/xfce4-desktop.xml")
-    for file in "$wallpaper" /usr/share/themes/Matcha-sea/gtk-3.0/gtk.css /usr/share/icons/{Papirus-Maia,breeze-cursors}/index.theme \
+    # shellcheck disable=SC1090
+    . "$layer/appearance.conf"
+    for file in "$wallpaper" "$dark_wallpaper" "$light_wallpaper" "$dark_terminal" "$light_terminal" \
+        /usr/share/themes/{"$dark_gtk","$light_gtk"}/gtk-3.0/gtk.css /usr/local/share/themes/{"$dark_wm","$light_wm"}/labwc/themerc \
+        /usr/share/icons/{"$dark_icons","$light_icons","$dark_cursor","$light_cursor"}/index.theme \
         /usr/share/Kvantum/Matchama/Matchama.kvconfig /usr/share/icons/whiskermenu-manjaro.svg; do
         [[ -r $file ]] || { echo "Missing: $file"; bad=1; }
     done

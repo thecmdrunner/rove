@@ -1,4 +1,4 @@
-# Title bars in the style of Matcha-sea, the xfwm4 theme Manjaro uses. Colours are read off its images and themerc.
+# Title bars in the style of Matcha, the xfwm4 theme Manjaro uses. Made by make-titlebar.py, which has the colours.
 # Manjaro's title bar is 28 px high. This one is 40 px, so a finger can hit the buttons.
 border.width: 1
 window.titlebar.padding.width: 4
@@ -6,23 +6,23 @@ window.titlebar.padding.height: 2
 window.button.width: 36
 window.button.height: 36
 window.button.spacing: 0
-window.active.border.color: #1b2224
-window.inactive.border.color: #1b2224
-window.active.title.bg.color: #1b2224
-window.inactive.title.bg.color: #1b2224
-window.active.label.text.color: #afb8c5
+window.active.border.color: $border
+window.inactive.border.color: $border
+window.active.title.bg.color: $bar
+window.inactive.title.bg.color: $bar
+window.active.label.text.color: $text
 window.inactive.label.text.color: #808791
 window.label.text.justify: center
 window.active.shadow.color: #00000066
 window.inactive.shadow.color: #00000040
-menu.border.color: #313839
-menu.items.bg.color: #1b2224
-menu.items.text.color: #d3d8e2
+menu.border.color: $line
+menu.items.bg.color: $bar
+menu.items.text.color: $menu
 menu.items.active.bg.color: #2eb398
 menu.items.active.text.color: #ffffff
 menu.items.padding.x: 12
 menu.items.padding.y: 8
-menu.separator.color: #313839
-osd.bg.color: #1b2224
-osd.border.color: #313839
-osd.label.text.color: #d3d8e2
+menu.separator.color: $line
+osd.bg.color: $bar
+osd.border.color: $line
+osd.label.text.color: $menu

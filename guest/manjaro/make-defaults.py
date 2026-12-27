@@ -76,6 +76,9 @@ stock_palette = ("#000000;#aa0000;#00aa00;#aa5500;#0000aa;#aa00aa;#00aaaa;#aaaaa
 
 changes = {
     "xsettings": [
+        # Manjaro uses Papirus-Maia and its own copy of Breeze's cursor. Rove uses the originals.
+        ("Net/IconThemeName", "string", "Papirus"),
+        ("Gtk/CursorThemeName", "string", "breeze_cursors"),
         # Zero means "ask X11". Wayland needs a number.
         ("Gtk/CursorThemeSize", "int", 24),
         # Manjaro leaves this one at XFCE's default. Rove's own layer below sets another font.
@@ -144,3 +147,13 @@ for name in ("Kvantum/kvantum.kvconfig", "Thunar/uca.xml", "xfce4/helpers.rc", "
     target.parent.mkdir(parents=True, exist_ok=True)
     # Manjaro asks Kvantum for "Matcha", but the theme in its package is called Matchama.
     target.write_text(re.sub(r"(?m)^theme=Matcha$", "theme=Matchama", (skel / name).read_text()))
+
+# Manjaro asks Qt 5 for Cantarell, which its edition does not install, and has no settings for Qt 6, so those apps
+# would look plain. Use the desktop's fonts, and give Qt 6 the same settings.
+qt = (out / "qt5ct/qt5ct.conf").read_text()
+for number, version in ((5, "50"), (6, "400")):
+    fonts = (f'[Fonts]\nfixed="Monospace,10,-1,5,{version},0,0,0,0,0"\n'
+             f'general="Noto Sans,10,-1,5,{version},0,0,0,0,0"\n\n')
+    target = out / f"qt{number}ct/qt{number}ct.conf"
+    target.parent.mkdir(exist_ok=True)
+    target.write_text(re.sub(r"\[Fonts\]\n[^\[]*", lambda _: fonts, qt.replace("Papirus-Maia", "Papirus")))
