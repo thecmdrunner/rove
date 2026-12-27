@@ -1,0 +1,13 @@
+[Scheme]
+Name=@{name}
+ColorForeground=@{text}
+ColorBackground=@{base}
+ColorCursorUseDefault=FALSE
+ColorCursor=@{accent}
+ColorCursorForeground=@{onAccent}
+ColorSelectionUseDefault=FALSE
+ColorSelectionBackground=@{accent}
+ColorSelection=@{onAccent}
+ColorBoldUseDefault=TRUE
+TabActivityColor=@{warning}
+ColorPalette=@{palette}

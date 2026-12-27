@@ -1,0 +1,243 @@
+/* Rove for GTK 3 and the XFCE desktop. Adwaita underneath, Rove on top.
+   Built from brand/tokens.json by brand/build.py. */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+
+@define-color theme_bg_color #0B1214;
+@define-color theme_fg_color #F3F8F7;
+@define-color theme_base_color #0B1214;
+@define-color theme_text_color #F3F8F7;
+@define-color theme_selected_bg_color #2FD0C0;
+@define-color theme_selected_fg_color #0B1214;
+@define-color theme_unfocused_bg_color #0B1214;
+@define-color theme_unfocused_fg_color #A3B5B7;
+@define-color theme_unfocused_base_color #0B1214;
+@define-color theme_unfocused_text_color #F3F8F7;
+@define-color theme_unfocused_selected_bg_color #2FD0C0;
+@define-color theme_unfocused_selected_fg_color #0B1214;
+@define-color insensitive_bg_color #141E21;
+@define-color insensitive_fg_color #A3B5B7;
+@define-color insensitive_base_color #141E21;
+@define-color borders #2A3A3F;
+@define-color unfocused_borders #2A3A3F;
+@define-color warning_color #FFC65C;
+@define-color error_color #FF7F87;
+@define-color placeholder_text_color #A3B5B7;
+@define-color success_color #6FD98B;
+
+/* Base */
+* { text-shadow: none; -gtk-icon-shadow: none; }
+.background, .background:backdrop { background: #0B1214; color: #F3F8F7; }
+.view, .view:backdrop, iconview, textview text, textview text:backdrop, .view text, .view text:backdrop, treeview.view, list, list:backdrop {
+  background: #0B1214; color: #F3F8F7;
+}
+label:disabled, .dim-label, .dim-label:backdrop { color: #A3B5B7; opacity: 1; }
+label.separator { color: #A3B5B7; }
+separator, paned > separator { background: #2A3A3F; }
+paned > separator, paned > separator:backdrop { background: #2A3A3F; border: none; }
+paned > separator.wide, paned > separator.wide:backdrop { background: transparent; }
+frame > border, .frame, scrolledwindow.frame { border-color: #2A3A3F; box-shadow: none; }
+*:link, *:link:visited, button.link, button.link:link, button.link:visited, button.link > label { color: #2FD0C0; }
+*:focus { outline-color: #2FD0C0; outline-style: solid; outline-width: 2px; outline-offset: -3px; -gtk-outline-radius: 12px; }
+
+.view:selected, .view:selected:focus, .view:selected:backdrop, iconview:selected, iconview:selected:focus,
+treeview.view:selected, treeview.view:selected:focus, treeview.view:selected:backdrop,
+row:selected, row:selected:backdrop, row:selected label, flowboxchild:selected,
+selection, textview text selection, entry selection, label selection, calendar:selected {
+  background: #2FD0C0; color: #0B1214;
+}
+
+/* Buttons: grey pills, one solid pill for the main action */
+button, button:backdrop {
+  min-height: 28px; min-width: 20px; padding: 4px 16px;
+  border: none; border-radius: 999px;
+  background: #1E2B2F; color: #F3F8F7;
+  box-shadow: none; font-weight: 500;
+  transition: background-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+button.image-button, button.toggle.image-button { min-width: 28px; padding: 4px; }
+button:hover, button:active, button:checked, button:checked:backdrop {
+  background: #2A3A3F; color: #F3F8F7; box-shadow: none;
+}
+button:active { transition-duration: 100ms; }
+button:checked { box-shadow: inset 0 0 0 2px #2FD0C0; }
+button:disabled, button:disabled:backdrop, button:disabled:checked, button:disabled:checked:backdrop { background: #141E21; color: #A3B5B7; }
+button.flat, button.flat:backdrop, button.flat:disabled { background: transparent; box-shadow: none; }
+button.flat:hover, button.flat:active, button.flat:checked { background: #2A3A3F; }
+button.suggested-action, button.suggested-action:backdrop { background: #F3F8F7; color: #0B1214; box-shadow: none; }
+button.suggested-action:hover, button.suggested-action:active { background: #A3B5B7; color: #0B1214; }
+button.destructive-action, button.destructive-action:hover, button.destructive-action:backdrop { background: #FF7F87; color: #0B1214; box-shadow: none; }
+button.suggested-action:disabled, button.destructive-action:disabled { background: #141E21; color: #A3B5B7; }
+.linked > button, .linked > button:backdrop { border-radius: 0; }
+.linked > button:first-child { border-radius: 18px 0 0 18px; }
+.linked > button:last-child { border-radius: 0 18px 18px 0; }
+.linked > entry + button:last-child { border-radius: 0 12px 12px 0; }
+.linked > button:only-child { border-radius: 18px; }
+.linked.vertical > button { border-radius: 0; }
+
+headerbar button:checked, headerbar button:checked:backdrop, .titlebar button:checked { background: #2A3A3F; color: #F3F8F7; }
+
+/* Text fields */
+entry, entry:backdrop, spinbutton:not(.vertical), spinbutton:not(.vertical):backdrop {
+  min-height: 36px; border: 1px solid #6B8388; border-radius: 12px;
+  background: #141E21; color: #F3F8F7; box-shadow: none; caret-color: #2FD0C0;
+}
+entry { padding: 0 12px; }
+entry:focus, spinbutton:not(.vertical):focus { border-color: #2FD0C0; box-shadow: inset 0 0 0 1px #2FD0C0; }
+entry:disabled, spinbutton:not(.vertical):disabled, spinbutton:not(.vertical):disabled:backdrop { background: #0B1214; border-color: #2A3A3F; color: #A3B5B7; }
+entry image { color: #A3B5B7; }
+entry image:hover { color: #F3F8F7; }
+.linked:not(.vertical) > entry:first-child { border-radius: 12px 0 0 12px; }
+.linked:not(.vertical) > entry:last-child { border-radius: 0 12px 12px 0; }
+entry progress { border-color: #2FD0C0; }
+spinbutton:not(.vertical) { padding: 0; }
+spinbutton:not(.vertical) entry, spinbutton:not(.vertical) entry:focus { min-height: 34px; border: none; background: transparent; box-shadow: none; }
+spinbutton:not(.vertical) button, spinbutton:not(.vertical) button:backdrop {
+  min-width: 36px; padding: 0; border: none; border-left: 1px solid #2A3A3F; border-radius: 0; background: transparent; color: #F3F8F7;
+}
+spinbutton:not(.vertical) button:last-child { border-radius: 0 11px 11px 0; }
+spinbutton:not(.vertical) button:disabled { background: transparent; color: #6B8388; }
+spinbutton:not(.vertical) button:hover { background: #2A3A3F; }
+combobox entry { border-radius: 12px 0 0 12px; border-right: none; }
+combobox entry + button.combo, combobox .linked > entry + button { border-radius: 0 12px 12px 0; }
+combobox arrow { min-width: 16px; min-height: 16px; }
+
+/* Menus: rows tall enough for a finger */
+menu, .menu, .context-menu {
+  padding: 8px; border: 1px solid #6B8388; border-radius: 12px;
+  background: #141E21; color: #F3F8F7;
+}
+.csd menu, .csd .menu, .csd .context-menu { border: none; }
+menu menuitem, .menu menuitem, .context-menu menuitem {
+  min-height: 28px; min-width: 60px; padding: 8px 12px; border-radius: 8px; color: #F3F8F7;
+}
+menu menuitem:hover, .menu menuitem:hover, .context-menu menuitem:hover { background: #2FD0C0; color: #0B1214; }
+menu menuitem:hover label, menu menuitem:hover image, menu menuitem:hover arrow, menu menuitem:hover accelerator { color: #0B1214; }
+menu menuitem:disabled, menu menuitem:disabled label { color: #A3B5B7; }
+menuitem accelerator { color: #A3B5B7; }
+menu separator { margin: 4px 8px; background: #2A3A3F; }
+menubar, .menubar, menubar:backdrop { padding: 2px 4px; background: #141E21; box-shadow: none; }
+menubar > menuitem { min-height: 20px; padding: 8px 12px; border-radius: 999px; color: #F3F8F7; }
+menubar > menuitem:hover { background: #2A3A3F; color: #F3F8F7; box-shadow: none; }
+popover.background, popover.background:backdrop {
+  padding: 8px; border: 1px solid #6B8388; border-radius: 20px; background: #141E21; box-shadow: none;
+}
+popover list, popover list:backdrop { background: transparent; }
+modelbutton { min-height: 28px; padding: 8px 12px; border-radius: 8px; }
+modelbutton:hover { background: #2A3A3F; }
+
+/* Title bars, toolbars, status bars */
+headerbar, .titlebar:not(headerbar), headerbar:backdrop, .titlebar:not(headerbar):backdrop {
+  min-height: 40px; padding: 2px 8px; border: none; border-bottom: 1px solid #2A3A3F; border-radius: 20px 20px 0 0;
+  background: #141E21; color: #F3F8F7; box-shadow: none;
+}
+headerbar:backdrop .title, headerbar .subtitle { color: #A3B5B7; }
+headerbar button.titlebutton, .titlebar button.titlebutton { min-width: 36px; min-height: 36px; padding: 0; background: transparent; }
+headerbar button.titlebutton:hover, .titlebar button.titlebutton:hover { background: #2A3A3F; }
+headerbar button.titlebutton.close:hover, .titlebar button.titlebutton.close:hover { background: #FF7F87; color: #0B1214; }
+decoration { border-radius: 20px 20px 0 0; }
+toolbar, .toolbar, toolbar:backdrop, .inline-toolbar, searchbar > revealer > box, actionbar > revealer > box {
+  padding: 4px; border-color: #2A3A3F; background: #141E21; box-shadow: none;
+}
+toolbar button, toolbar button:backdrop { background: transparent; }
+toolbar button:hover, toolbar button:checked { background: #2A3A3F; }
+statusbar { padding: 4px 8px; color: #A3B5B7; }
+infobar > revealer > box, infobar.info > revealer > box, infobar.question > revealer > box, infobar.warning > revealer > box, infobar.error > revealer > box {
+  background: #1E2B2F; border-color: #2A3A3F;
+}
+infobar, infobar label { color: #F3F8F7; }
+
+/* Tabs */
+notebook, notebook:backdrop { background: #0B1214; border-color: #2A3A3F; }
+notebook > stack:not(:only-child) { background: #0B1214; }
+notebook > header, notebook > header:backdrop { padding: 4px; background: #141E21; border-color: #2A3A3F; }
+notebook > header > tabs { margin: 0; }
+notebook > header > tabs > tab, notebook > header > tabs > tab:backdrop {
+  min-height: 28px; padding: 4px 16px; margin: 0 2px; border: none; border-radius: 999px;
+  background: transparent; color: #A3B5B7; box-shadow: none; font-weight: 500;
+}
+notebook > header > tabs > tab:hover { background: #1E2B2F; color: #F3F8F7; box-shadow: none; }
+notebook > header > tabs > tab:checked, notebook > header > tabs > tab:checked:backdrop { background: #2A3A3F; color: #F3F8F7; box-shadow: none; }
+notebook > header.top > tabs > tab:checked, notebook > header.bottom > tabs > tab:checked,
+notebook > header.left > tabs > tab:checked, notebook > header.right > tabs > tab:checked,
+notebook > header.top > tabs > tab:hover, notebook > header.bottom > tabs > tab:hover,
+notebook > header.left > tabs > tab:hover, notebook > header.right > tabs > tab:hover { border-color: transparent; box-shadow: none; }
+notebook > header > tabs > tab label { color: inherit; }
+notebook > header > tabs > tab button.flat { min-width: 28px; min-height: 28px; padding: 0; }
+
+/* Lists, tables, sidebars */
+row { min-height: 28px; padding: 4px 8px; }
+row:hover { background: #141E21; }
+treeview.view { border-color: #2A3A3F; -GtkTreeView-vertical-separator: 14; }
+treeview.view:hover { background: #141E21; }
+treeview.view header button, treeview.view header button:backdrop {
+  min-height: 28px; padding: 4px 12px; border: none; border-bottom: 1px solid #2A3A3F; border-radius: 0;
+  background: #0B1214; color: #A3B5B7;
+}
+treeview.view header button:hover { color: #F3F8F7; background: #141E21; }
+treeview.view.progressbar { background: #2FD0C0; border: none; border-radius: 999px; }
+treeview.view.trough { background: #2A3A3F; border-radius: 999px; }
+.sidebar, .sidebar:backdrop, .sidebar .view, .sidebar treeview.view, .sidebar list, stacksidebar row { background: #141E21; border-color: #2A3A3F; }
+.sidebar treeview.view:hover { background: #1E2B2F; }
+.sidebar .view:selected, .sidebar treeview.view:selected, .sidebar treeview.view:selected:backdrop, .sidebar row:selected { background: #2FD0C0; color: #0B1214; }
+
+/* Checks, switches, sliders, progress */
+check, radio, check:backdrop, radio:backdrop {
+  min-width: 18px; min-height: 18px; border: 1px solid #6B8388; background: #141E21; box-shadow: none; color: #0B1214;
+}
+check { border-radius: 6px; }
+check:checked, check:indeterminate, radio:checked, radio:indeterminate, check:checked:backdrop, radio:checked:backdrop {
+  border-color: #2FD0C0; background: #2FD0C0; color: #0B1214;
+}
+check:disabled, radio:disabled { border-color: #2A3A3F; background: #1E2B2F; color: #A3B5B7; }
+menu menuitem check, menu menuitem radio { min-width: 16px; min-height: 16px; }
+treeview.view check:selected, treeview.view radio:selected { border-color: #0B1214; background: #0B1214; color: #F3F8F7; }
+switch, switch:backdrop { min-width: 52px; border: 1px solid #6B8388; border-radius: 999px; background: #1E2B2F; color: #A3B5B7; font-size: 0; }
+switch:checked, switch:checked:backdrop { border-color: #2FD0C0; background: #2FD0C0; color: #0B1214; }
+switch:disabled { border-color: #2A3A3F; background: #141E21; }
+switch slider, switch slider:backdrop { min-width: 24px; min-height: 24px; margin: 2px; border: none; border-radius: 999px; background: #F3F8F7; box-shadow: none; }
+switch:checked slider, switch:checked slider:backdrop { background: #0B1214; }
+switch:disabled slider { background: #A3B5B7; }
+scale trough, scale trough:backdrop, progressbar trough, progressbar trough:backdrop, levelbar trough { border: none; border-radius: 999px; background: #2A3A3F; }
+scale highlight, scale highlight:backdrop, progressbar progress, progressbar progress:backdrop { border: none; border-radius: 999px; background: #2FD0C0; }
+progressbar progress.left, progressbar progress.right, progressbar progress.top, progressbar progress.bottom { border-radius: 999px; }
+progressbar.horizontal progress { margin: 0; }
+progressbar.vertical progress { margin: 0; }
+scale:disabled trough, scale:disabled highlight { background: #1E2B2F; }
+scale marks, scale value { color: #A3B5B7; }
+scale.horizontal trough { min-height: 6px; }
+scale.vertical trough { min-width: 6px; }
+progressbar.horizontal trough, progressbar.horizontal progress { min-height: 6px; }
+progressbar.vertical trough, progressbar.vertical progress { min-width: 6px; }
+scale slider, scale slider:backdrop { min-width: 24px; min-height: 24px; margin: -10px; border: none; border-radius: 999px; background: #F3F8F7; box-shadow: 0 0 0 3px #0B1214; }
+scale:disabled slider, scale:disabled slider:backdrop { background: #6B8388; }
+levelbar block, levelbar block.empty { border: none; background: transparent; }
+levelbar.horizontal block { min-height: 6px; }
+levelbar.vertical block { min-width: 6px; }
+levelbar block.filled { border: none; background: #2FD0C0; }
+
+/* Scrollbars: thin until touched */
+scrollbar, scrollbar:backdrop { border: none; background: transparent; }
+scrollbar slider, scrollbar slider:backdrop { min-width: 6px; min-height: 48px; border: 4px solid transparent; border-radius: 999px; background: #6B8388 padding-box; }
+scrollbar.horizontal slider { min-width: 48px; min-height: 6px; }
+scrollbar slider:hover, scrollbar slider:active { background: #2FD0C0 padding-box; }
+
+tooltip, tooltip.background { border: 1px solid #6B8388; border-radius: 8px; background: #1E2B2F; color: #F3F8F7; }
+tooltip label { color: #F3F8F7; }
+
+/* XFCE panel */
+.xfce4-panel.background { background: #0B1214; color: #F3F8F7; font-weight: 500; }
+.xfce4-panel button, .xfce4-panel button:backdrop { min-width: 20px; min-height: 20px; padding: 2px 8px; border-radius: 12px; background: transparent; }
+.xfce4-panel button:hover, .xfce4-panel button:active { background: #1E2B2F; }
+.xfce4-panel button:checked { background: #2A3A3F; box-shadow: none; }
+.xfce4-panel .tasklist button { padding: 2px 12px; color: #A3B5B7; }
+.xfce4-panel .tasklist button:checked { color: #F3F8F7; box-shadow: inset 0 -3px #2FD0C0; }
+#whiskermenu-window { border: 1px solid #6B8388; background: #141E21; }
+
+/* XFCE desktop icons sit on the wallpaper, so the label carries its own ground */
+XfdesktopIconView.view { background: transparent; color: #F3F8F7; border-radius: 8px; }
+XfdesktopIconView.view.label { background: alpha(#0B1214, 0.8); color: #F3F8F7; border-radius: 8px; }
+XfdesktopIconView.view:active, XfdesktopIconView.view:selected, XfdesktopIconView.view.label:selected { background: #2FD0C0; color: #0B1214; }
+
+/* Notifications */
+#XfceNotifyWindow { padding: 12px; border: 1px solid #6B8388; border-radius: 20px; background: #141E21; color: #F3F8F7; }
+#XfceNotifyWindow label#summary { font-weight: 600; }

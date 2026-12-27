@@ -1,3 +1,5 @@
+![Rove: leave the laptop at home. Real Linux, running locally on your iPad. A tablet shows an orange sun over teal waves.](brand/header.png)
+
 # Rove
 
 Linux on the iPad that feels like it belongs there. It runs locally, with no jailbreak and no remote desktop.
