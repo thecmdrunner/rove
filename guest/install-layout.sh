@@ -7,13 +7,25 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 share=/usr/local/share/rove/layout
 
+# Installs only what is missing, and stops if that would replace something installed: Henge's libraries fit these versions.
+install_missing() { # [--asdeps] PACKAGE...
+    local flag=() missing plan upgrades
+    if [[ $1 == --asdeps ]]; then flag=(--asdeps); shift; fi
+    mapfile -t missing < <(pacman -T "$@" || true)
+    if [[ -z ${missing[*]} ]]; then return; fi
+    plan=$(pacman -S --print --print-format %n "${missing[@]}")
+    upgrades=$(grep -Fxf <(pacman -Qq) <<< "$plan" || true)
+    if [[ -n $upgrades ]]; then echo "Stopped. This would replace installed packages:" $upgrades; return 1; fi
+    sudo pacman -S --noconfirm --noprogressbar "${flag[@]}" "${missing[@]}"
+}
+
 build_dock() {
     if [[ $(pacman -Q crystal-dock 2>/dev/null) == 'crystal-dock 2.16-2' ]]; then echo "The dock is already installed."; return; fi
     local dir new
     dir=$(mktemp -d)
     cp "$here"/layout/{PKGBUILD,touch.patch} "$dir/"
     mapfile -t new < <(comm -13 <(pacman -Qq | sort) <(printf '%s\n' cmake git | sort))
-    sudo pacman -S --needed --noconfirm --noprogressbar --asdeps cmake git layer-shell-qt qt6-base wayland
+    install_missing --asdeps cmake git layer-shell-qt qt6-base wayland
     (cd "$dir" && makepkg --noconfirm)
     sudo pacman -U --noconfirm --noprogressbar "$dir"/crystal-dock-*.pkg.tar.*
     if [[ -n ${new[*]} ]]; then sudo pacman -Rs --noconfirm --noprogressbar "${new[@]}"; fi
@@ -45,7 +57,7 @@ main() {
     ((EUID != 0)) || { echo "Run this as arch, not root."; return 1; }
     [[ -x /usr/local/lib/rove/sessions/xfce ]] || { echo "Run install-xfce.sh first."; return 1; }
     sudo -n true
-    sudo pacman -S --needed --noconfirm --noprogressbar xfce4-genmon-plugin xfce4-taskmanager papirus-icon-theme breeze-cursors
+    install_missing xfce4-genmon-plugin xfce4-taskmanager papirus-icon-theme breeze-cursors
     build_dock
     build_helper
     for file in battery stats dock appearance; do

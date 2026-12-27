@@ -34,6 +34,10 @@ windows() {
 windows
 if [[ ${1:-} == --login ]]; then exit; fi   # labwc is about to start and nothing else runs yet
 
+# Browsers and GTK 4 apps ask the desktop portal, which reads this. It is all that Phosh needs.
+gsettings set org.gnome.desktop.interface color-scheme "prefer-$mode"
+if [[ ${XDG_CURRENT_DESKTOP:-} != XFCE ]]; then exit; fi
+
 now="$mode $(get gtk) $(get wm) $(get icons) $(get cursor) $(get wallpaper) $(get terminal)"
 if [[ $now == "$(cat "$applied" 2>/dev/null)" ]]; then exit; fi
 set_to() { xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4"; } # channel, property, type, value
@@ -42,8 +46,6 @@ set_to xsettings /Net/ThemeName string "$(get gtk)"
 set_to xsettings /Net/IconThemeName string "$(get icons)"
 set_to xsettings /Gtk/CursorThemeName string "$(get cursor)"
 set_to xfce4-panel /panels/dark-mode bool "$([[ $mode == dark ]] && echo true || echo false)"
-# Browsers and GTK 4 apps ask the desktop portal, which reads this.
-gsettings set org.gnome.desktop.interface color-scheme "prefer-$mode"
 gsettings set org.gnome.desktop.interface gtk-theme "$(get gtk)"
 gsettings set org.gnome.desktop.interface icon-theme "$(get icons)"
 gsettings set org.gnome.desktop.interface cursor-theme "$(get cursor)"
@@ -59,10 +61,9 @@ if [[ $(get kvantum) ]]; then # the Qt theme; apps read it when they start
     mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/Kvantum"
     printf '[General]\ntheme=%s\n' "$(get kvantum)" > "${XDG_CONFIG_HOME:-$HOME/.config}/Kvantum/kvantum.kvconfig"
 fi
-dock=${XDG_CONFIG_HOME:-$HOME/.config}/crystal-dock/XFCE/appearance.conf
-if [[ -f $dock ]]; then # the dock reads its colours only when it starts
-    pkill -x crystal-dock && sleep 0.5
-    sed -i "s/^backgroundColor2D=.*/backgroundColor2D=$([[ $mode == dark ]] && echo '#c0181f22' || echo '#c0f0f5f4')/" "$dock"
+echo "$now" > "$applied"
+# The dock takes its colour from that file when it starts. If it is not running yet, the login starts it.
+if pkill -x crystal-dock; then
+    sleep 0.5
     setsid /usr/local/lib/rove/dock > /dev/null 2>&1 &
 fi
-echo "$now" > "$applied"

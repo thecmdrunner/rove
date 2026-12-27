@@ -60,7 +60,9 @@ remove() {
     # This comes first so that nothing in the home folder has changed if pacman refuses.
     # Henge's own pacman hook releases the files its boot overlay mounted over Omarchy's.
     sudo pacman -Rs --noconfirm --noprogressbar "${targets[@]}"
-    sudo rm -f "${hooks[@]}"
+    for file in "${hooks[@]}"; do
+        if [[ -e $file ]]; then cp "$file" "$backup/"; sudo rm -f "$file"; fi
+    done
 
     # Omarchy's shell files put ~/.local/bin (Codex) on PATH and set the prompt.
     sudo install -Dm644 "$here/bashrc" /usr/local/share/rove/bashrc

@@ -11,7 +11,7 @@ Linux on the iPad that feels like it belongs there. It runs locally, with no jai
 ## What works today
 
 - A real desktop with ordinary, overlapping windows. No tiling.
-- Linux gets every finger as a real touch.
+- Touch reaches Linux as real touches, up to three fingers at once. A tap with four opens the app's own controls.
 - A dock for apps, and a panel with network speed, processor, memory, sound, battery and time.
 - The desktop turns light or dark with the iPad: theme, icons, cursor, wallpaper and terminal.
 - Two looks: Rove's own, and [Manjaro's XFCE edition](guest/MANJARO.md).
@@ -67,7 +67,7 @@ What iPadOS lets an app reach decides most of this.
 
 | Feature | Outlook | Notes |
 | --- | --- | --- |
-| Multi-touch | Works in tests | Up to 10 fingers. Tested with simulated touches so far, not real fingers. |
+| Multi-touch | Works in tests | Up to three fingers. Four open the app's controls. Tested with simulated touches so far, not real fingers. |
 | Keyboard, mouse, trackpad | Works today | |
 | Sound output | In Henge | Linux finds the device. We have not listened to it yet. |
 | Clipboard | Works today | Text only, both ways, in our fork. |
@@ -97,4 +97,4 @@ What iPadOS lets an app reach decides most of this.
 
 Rove depends on [Henge](https://github.com/Leviidev/Henge) by Leviidev and [henge-ngx](https://github.com/hartlco/henge-ngx) by hartlco, who did the hard part. The dock is [Crystal Dock](https://github.com/dangvd/crystal-dock), the icons are [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme), and the cursor is KDE's Breeze.
 
-Licensed under [GPL-2.0](LICENSE), like Henge. Rove is not affiliated with Apple or Manjaro. iPad and Apple Pencil are trademarks of Apple Inc.
+Licensed under [GPL-2.0](LICENSE), like Henge. The patches in `guest/phoc` and `guest/layout` change Phoc and Crystal Dock, and carry their license, GPL-3.0 or later. Rove is not affiliated with Apple or Manjaro. iPad and Apple Pencil are trademarks of Apple Inc.

@@ -4,4 +4,8 @@ config=${XDG_CONFIG_HOME:-$HOME/.config}/crystal-dock/${XDG_CURRENT_DESKTOP%%:*}
 if [[ ! -e $config/panel_1.conf ]]; then
     mkdir -p "$config" && cp /usr/local/share/rove/layout/crystal-dock/*.conf "$config/"
 fi
+# The dock reads its colours only when it starts. Your own colour stays.
+colour=181f22
+if [[ $(cut -d' ' -f1 "${XDG_STATE_HOME:-$HOME/.local/state}/rove/appearance" 2>/dev/null) == light ]]; then colour=f0f5f4; fi
+sed -i -E "s/^backgroundColor2D=#c0(181f22|f0f5f4)$/backgroundColor2D=#c0$colour/" "$config/appearance.conf"
 exec crystal-dock

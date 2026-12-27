@@ -50,9 +50,12 @@ done
 pacman -Q "${packages[@]}" phoc
 
 echo "== phoc with Henge's display"
-sudo rm -rf /usr/local/lib/rove/phoc
-sudo tar --zstd -xf "$archive" -C / usr/local/lib/rove/phoc
-phoc=/usr/local/lib/rove/phoc/bin/phoc
+# The copy in use stays until the new one has started.
+new=/usr/local/lib/rove/phoc.new
+sudo rm -rf "$new"
+sudo mkdir -p "$new"
+sudo tar --zstd -xf "$archive" -C "$new" --strip-components=5 usr/local/lib/rove/phoc
+phoc=$new/bin/phoc
 if ldd "$phoc" | grep 'not found'; then
     echo "This phoc was built for other library versions. Run guest/phoc/build.sh again."
     exit 1
@@ -61,6 +64,8 @@ fi
 if [[ $("$phoc" --version) != "$(phoc --version)" ]]; then
     echo "Warning: the packaged phoc has another version: $(phoc --version)"
 fi
+sudo rm -rf /usr/local/lib/rove/phoc
+sudo mv "$new" /usr/local/lib/rove/phoc
 
 echo "== session"
 sudo install -Dm755 "$session" /usr/local/lib/rove/sessions/phosh
@@ -117,7 +122,11 @@ echo "== nothing new starts on its own"
 # The packages add autostart files that would run in XFCE too. Omarchy hides its
 # own with a file that GNOME's session ignores, because it has no name or command.
 mkdir -p "$HOME/.config/autostart"
-hide=(localsearch-3 geoclue-demo-agent org.gnome.Evolution-alarm-notify user-dirs-update-gtk)
+hide=()
+for name in localsearch-3 geoclue-demo-agent org.gnome.Evolution-alarm-notify user-dirs-update-gtk; do
+    # A file that is already there is the user's choice, or ours from an earlier run.
+    if [[ ! -e $HOME/.config/autostart/$name.desktop ]]; then hide+=("$name"); fi
+done
 for file in "$HOME"/.config/autostart/*.desktop; do
     if [[ -f $file && $(< "$file") == $'[Desktop Entry]\nHidden=true' ]]; then hide+=("$(basename "$file" .desktop)"); fi
 done

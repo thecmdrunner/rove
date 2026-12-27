@@ -49,4 +49,5 @@ Build it again when Phosh, wlroots or Henge changes version. The installer stops
 
 Phoc is GPL-3.0-or-later. The build links it with files from henge-ngx, which carries the GPL version 2 and does not say
 "or later". Those two licenses do not combine, so keep the built archive private unless Henge's author agrees to
-GPL-3.0. The build script reads Henge's files from your checkout, and this repository has no copy of them.
+GPL-3.0. The build script reads Henge's
+display code from your checkout. The copy of Henge's helper in `guest/helper` is a separate program and is not linked in.

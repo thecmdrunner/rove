@@ -123,7 +123,8 @@ check_signatures() {
     gpg --homedir "$tmp/gnupg" --export "${keys[@]}" > "$tmp/trusted.gpg" 2> /dev/null
     [[ -s $tmp/trusted.gpg ]] || { echo "None of the keys in trusted-keys are in Manjaro's keyring."; return 1; }
     while read -r name version repo file sum; do
-        status=$(gpgv --status-fd 1 --keyring "$tmp/trusted.gpg" "$cache/$file.sig" "$cache/$file" 2> /dev/null || true)
+        # gpgv must succeed as well: it also prints GOODSIG next to an error.
+        status=$(gpgv --status-fd 1 --keyring "$tmp/trusted.gpg" "$cache/$file.sig" "$cache/$file" 2> /dev/null) || status=
         info=$(bsdtar -xOf "$cache/$file" .PKGINFO 2> /dev/null || true)
         if ! grep -q '^\[GNUPG:\] GOODSIG' <<< "$status"; then echo "Bad or unknown signature: $file"
         elif [[ $(sha256sum < "$cache/$file") != "$sum "* ]]; then echo "Wrong checksum: $file"
