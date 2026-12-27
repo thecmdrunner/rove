@@ -6,14 +6,16 @@ phoc=/usr/local/lib/rove/phoc/bin/phoc
 
 if [[ ${1:-} == --inside ]]; then
     # Henge's helper syncs the clipboard and frees the GPU slots of crashed apps.
-    # Start it after Phosh, so that its bar goes below Phosh's and does not cover
-    # the edge that opens the quick settings.
+    # Rove's copy has no bar. Without it, start Henge's after Phosh, so that its bar
+    # goes below Phosh's and does not cover the edge that opens the quick settings.
     (
         for _ in {1..120}; do
             if systemctl --user -q is-active mobi.phosh.Shell.service; then break; fi
             sleep 0.5
         done
-        if [[ -r /dev/henge-helper ]]; then exec henge-helper; fi
+        if [[ ! -r /dev/henge-helper ]]; then exit; fi
+        if [[ -x /usr/local/lib/rove/henge-helper ]]; then exec /usr/local/lib/rove/henge-helper --no-bar; fi
+        exec henge-helper
     ) &
     exec gnome-session --session=phosh
 fi
