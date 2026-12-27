@@ -103,6 +103,19 @@ open_keyring() {
     printf Default_Keyring > "$dir/default"
 }
 
+# Chrome and Chromium draw on the iPad's GPU with these. Without them they draw in software. The third keeps the sandbox of
+# their GPU process, and there the video decoder does not work. Leave Firefox alone: it loses its text.
+use_gpu_in_browsers() {
+    local file flag
+    for file in ~/.config/{chromium,chrome}-flags.conf; do
+        if [[ -s $file && -n $(tail -c1 "$file") ]]; then echo >> "$file"; fi
+        for flag in --use-angle=vulkan --render-node-override=/dev/dri/card0 \
+            --gpu-sandbox-start-early --disable-accelerated-video-decode; do
+            grep -qxe "$flag" "$file" 2> /dev/null || echo "$flag" >> "$file"
+        done
+    done
+}
+
 main() {
     ((EUID != 0)) || { echo "Run this as arch, not root."; return 1; }
     sudo -n true
@@ -133,6 +146,7 @@ main() {
     sudo rm -rf /usr/share/applications/rove-switch-{phosh,xfce}.desktop /usr/local/bin/rove-desktop \
         /usr/local/lib/rove/sessions/phosh /usr/local/lib/rove/phoc
     rm -f ~/.config/rove/desktop
+    use_gpu_in_browsers
     # The console login on tty1 starts the desktop from this file. Henge's boot overlay does not touch it.
     # henge-session itself stays as it is: the overlay checks its checksum.
     sed -i 's|/usr/local/bin/henge-session|/usr/local/bin/rove-session|' ~/.bash_profile
