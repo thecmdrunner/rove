@@ -54,7 +54,7 @@ install_brand() {
 
 use_stock_look() {
     local xfconf=$share/xdg/xfce4/xfconf/xfce-perchannel-xml
-    sudo sed -i -e '/<name>Rove<\/name>/d' -e 's|<cornerRadius>20<|<cornerRadius>8<|' \
+    sudo sed -i -e '/<name>Rove<\/name>/d' -e 's|<cornerRadius>6<|<cornerRadius>8<|' \
         -e 's|name="Schibsted Grotesk" size="11"|name="Noto Sans" size="10"|' "$share/labwc/rc.xml"
     sudo sed -i -e 's|"Rove"|"Adwaita-dark"|' -e 's|Schibsted Grotesk 11|Noto Sans 10|' \
         -e 's|Geist Mono 11|JetBrainsMono Nerd Font 11|' "$xfconf"/{xsettings,xfce4-terminal}.xml

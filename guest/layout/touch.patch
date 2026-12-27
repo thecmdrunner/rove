@@ -1,0 +1,37 @@
+diff --git a/src/view/dock_panel.cc b/src/view/dock_panel.cc
+index dc82c94..b351a7d 100644
+--- a/src/view/dock_panel.cc
++++ b/src/view/dock_panel.cc
+@@ -738,9 +738,20 @@ void DockPanel::mouseMoveEvent(QMouseEvent* e) {
+     return;
+   }
+ 
++  // A finger does not send an enter event, so nothing has widened the background.
++  if (isMinimized_ && !isEntering_) {
++    (isHorizontal() ? backgroundWidth_ : backgroundHeight_) = isHorizontal() ? maxWidth_ : maxHeight_;
++  }
+   updateLayout(x, y);
+ }
+ 
++// A finger does not send a leave event either, so end the zoom soon after it lifts.
++void DockPanel::mouseReleaseEvent(QMouseEvent* e) {
++  if (e->source() != Qt::MouseEventNotSynthesized) {
++    QTimer::singleShot(400, this, [this]{ if (!isAnimationActive_) { minimize(); } });
++  }
++}
++
+ bool DockPanel::checkMouseEnter(int x, int y) {
+   int x0, y0;
+   if (position_ == PanelPosition::Bottom) {
+diff --git a/src/view/dock_panel.h b/src/view/dock_panel.h
+index 1a5e1bb..6956a6d 100644
+--- a/src/view/dock_panel.h
++++ b/src/view/dock_panel.h
+@@ -270,6 +270,7 @@ class DockPanel : public QWidget {
+   virtual void wheelEvent(QWheelEvent* e) override;
+   virtual void enterEvent(QEnterEvent* e) override;
+   virtual void leaveEvent(QEvent* e) override;
++  virtual void mouseReleaseEvent(QMouseEvent* e) override;
+   virtual void dragEnterEvent(QDragEnterEvent* e) override;
+   virtual void dragMoveEvent(QDragMoveEvent* e) override;
+   virtual void dropEvent(QDropEvent* e) override;
