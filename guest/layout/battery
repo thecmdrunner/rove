@@ -2,8 +2,9 @@
 # The iPad's battery for the panel. henge-helper --no-bar writes the file and then runs this with --changed,
 # so the panel shows a change at once and need not look every few seconds.
 if [[ ${1:-} == --changed ]]; then
-    [[ $XDG_CURRENT_DESKTOP == XFCE ]] && exec xfce4-panel --plugin-event=genmon-105:refresh:bool:true
-    exit
+    # Asks the bus itself: xfce4-panel --plugin-event opens an error box while the panel is still starting.
+    busctl --user --auto-start=no call org.xfce.Panel /org/xfce/Panel org.xfce.Panel PluginEvent ssv genmon-105 refresh b true &> /dev/null
+    exit 0
 fi
 read -r level charging _ 2>/dev/null < "$XDG_RUNTIME_DIR/henge-status" || exit 0
 icon=battery-level-$((level / 10 * 10))
