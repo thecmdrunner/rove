@@ -11,7 +11,7 @@
 #define HH_CAPACITY (2u << 20)
 enum hh_register {
     HH_VERSION, HH_SEQUENCE, HH_OPERATION, HH_READY, HH_STATUS,
-    HH_ACK, HH_DONE, HH_CONTROLS, HH_ALT_SUPER
+    HH_ACK, HH_DONE, HH_CONTROLS, HH_ALT_SUPER, HH_COPIED
 };
 /* Read the floating controls' current state, write a request. PANEL_READY
    differs from an explicit hide so an early four-finger tap wins. */
@@ -19,6 +19,8 @@ enum hh_controls { HH_SHOWN = 1, HH_HIDDEN, HH_PANEL_READY };
 /* A zero read means the host predates this register. Only physical keys
    are exchanged. The on-screen Alt and Super buttons keep their labels. */
 enum hh_alt_super { HH_KEYS_NORMAL = 1, HH_SWAP_LEFT_ALT_SUPER };
+/* Written with 1 after each new copy in Linux, so the host only fetches
+   when there is something new. 0: the helper cannot tell. */
 enum hh_operation { HH_SEND = 1, HH_RECEIVE };
 enum hh_result { HH_OK = 1, HH_FAILED, HH_NO_TEXT, HH_TOO_LARGE };
 struct hh_mailbox {

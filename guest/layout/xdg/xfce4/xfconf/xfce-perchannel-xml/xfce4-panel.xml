@@ -46,7 +46,7 @@
     <property name="plugin-105" type="string" value="genmon">
       <property name="command" type="string" value="/usr/local/lib/rove/battery"/>
       <property name="use-label" type="bool" value="false"/>
-      <property name="update-period" type="int" value="5000"/>
+      <property name="update-period" type="int" value="60000"/>
     </property>
     <property name="plugin-107" type="string" value="genmon">
       <property name="command" type="string" value="/usr/local/lib/rove/stats"/>
