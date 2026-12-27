@@ -1,0 +1,25 @@
+#!/bin/bash
+# XFCE on Henge's patched labwc. XFCE 4.20 has no Wayland compositor of its own and uses labwc.
+# rove-session runs this with the display already set up. labwc runs it again with "desktop".
+if [[ ${1:-} == desktop ]]; then
+    # labwc skips this step on a headless output, and portals and D-Bus services need WAYLAND_DISPLAY.
+    dbus-update-activation-environment --systemd --all
+    henge-helper & # top bar, clipboard sync, Shared folder, shutdown
+    exec xfce4-session
+fi
+share=/usr/local/share/rove/xfce
+theme=/usr/local/share/rove/theme
+export XDG_CURRENT_DESKTOP=XFCE XDG_SESSION_DESKTOP=xfce DESKTOP_SESSION=xfce XDG_MENU_PREFIX=xfce-
+# Rove's XFCE defaults. A theme layer in $theme goes over them, setting by setting.
+# Anything changed in Settings is saved in ~/.config/xfce4 and wins over both.
+export XDG_CONFIG_DIRS=$theme/xdg:$share/xdg:/etc/xdg
+systemctl --user stop xfconfd.service # it may still hold the previous desktop's environment
+dbus-update-activation-environment --systemd --all
+# ~/.config/labwc belongs to the recovery desktop. Put your own window settings in ~/.config/rove/labwc.
+for config in "$HOME/.config/rove/labwc" "$theme/labwc" "$share/labwc"; do
+    if [[ -e $config/rc.xml ]]; then break; fi
+done
+# The patched wlroots resizes the output itself. henge-display --watch is for Hyprland and
+# would take the resize events away from labwc.
+exec /usr/lib/ld-linux-aarch64.so.1 --library-path /usr/local/lib/henge /usr/bin/labwc \
+    --config-dir "$config" --session "$(realpath "$0") desktop"
