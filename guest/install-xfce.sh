@@ -103,17 +103,6 @@ open_keyring() {
     printf Default_Keyring > "$dir/default"
 }
 
-# Chrome and Chromium draw on the iPad's GPU with these. Without them they draw in software. Leave Firefox alone: it loses its text.
-use_gpu_in_browsers() {
-    local file flag
-    for file in ~/.config/{chromium,chrome}-flags.conf; do
-        if [[ -s $file && -n $(tail -c1 "$file") ]]; then echo >> "$file"; fi
-        for flag in --use-angle=vulkan --render-node-override=/dev/dri/card0; do
-            grep -qxe "$flag" "$file" 2> /dev/null || echo "$flag" >> "$file"
-        done
-    done
-}
-
 main() {
     ((EUID != 0)) || { echo "Run this as arch, not root."; return 1; }
     sudo -n true
@@ -140,7 +129,6 @@ main() {
     save_power
     open_keyring
     keep_power_key
-    use_gpu_in_browsers
     # The console login on tty1 starts the desktop from this file. Henge's boot overlay does not touch it.
     # henge-session itself stays as it is: the overlay checks its checksum.
     sed -i 's|/usr/local/bin/henge-session|/usr/local/bin/rove-session|' ~/.bash_profile
