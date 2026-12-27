@@ -10,8 +10,8 @@ depends=(qt6-base layer-shell-qt wayland)
 makedepends=(cmake git)
 options=(!debug)
 source=("git+$url.git#commit=7a34e96f3a0abb55bc842a266bd152f59bcdee14" touch.patch)
-sha256sums=(SKIP 142e06af8e159b2b88cac831668a3ab24dc4371dbdbc72abb65ece8e30239da0)
-prepare() { patch -d crystal-dock -p1 < touch.patch; } # taps and zoom for fingers, and a dot that goes out
+sha256sums=(SKIP e896f3aae42ea6d71c298aab22abe2f2ffe6edefe974800fe9378f71fb68449f)
+prepare() { patch -d crystal-dock -p1 < touch.patch; } # clicks, taps and zoom, a dot that goes out, and icons for XFCE's windows
 # Without a number, make starts every job at once and runs out of memory.
 build() { cmake -S crystal-dock/src -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel 4; }
 package() { DESTDIR=$pkgdir cmake --install build; }

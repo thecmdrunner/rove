@@ -1,3 +1,31 @@
+diff --git a/src/model/application_menu_config.cc b/src/model/application_menu_config.cc
+index 6141981..cdde1b9 100644
+--- a/src/model/application_menu_config.cc
++++ b/src/model/application_menu_config.cc
+@@ -78,8 +78,8 @@ QStringList ApplicationMenuConfig::getEntryDirs() {
+   QStringList entryDirs{QDir::homePath() + "/.local/share/applications"};
+   QStringList dataDirs = qEnvironmentVariable("XDG_DATA_DIRS").split(":", Qt::SkipEmptyParts);
+   if (dataDirs.empty()) {
+-    dataDirs.append("/usr/share/");
+     dataDirs.append("/usr/local/share/");
++    dataDirs.append("/usr/share/");
+   }
+   for (const auto& dir : dataDirs) {
+     entryDirs.append(dir + "/applications");
+@@ -191,6 +191,13 @@ bool ApplicationMenuConfig::loadEntry(const QString &file) {
+       if (!shortCommand.empty()) {
+         commands_[shortCommand] = entry;
+       }
++      // The short command of every xfce4-something is xfce4, but its windows have the whole name.
++      const auto program = command.section(' ', 0, 0).section('/', -1).toLower().toStdString();
++      if (command.contains(' ')) {
++        commands_.emplace(program, entry);
++      } else {
++        commands_[program] = entry;
++      }
+       const auto wmClass =
+           desktopFile.wmClass().toLower().simplified().replace(" ", "").toStdString();
+       if (!wmClass.empty()) {
 diff --git a/src/view/dock_panel.cc b/src/view/dock_panel.cc
 index dc82c94..f15f143 100644
 --- a/src/view/dock_panel.cc
