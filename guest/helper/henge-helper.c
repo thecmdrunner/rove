@@ -55,7 +55,7 @@ static void gpu_reclaim(void) {
 
 static GtkWidget *menu, *cpu_button, *clock_label, *cpu, *ram, *disk, *uptime, *network, *shared, *terminal, *capture;
 static GtkWidget *display, *graphics, *info, *terminal_button, *files_button, *editor_button, *browser_button;
-static gboolean short_clock;
+static gboolean short_clock, bare;
 
 static const char css[] =
     "* { font-family: 'DejaVu Sans', sans-serif; font-size: 14px; }"
@@ -352,22 +352,32 @@ static void fit_panel(GdkMonitor *monitor, GParamSpec *property, gpointer unused
 
 /* With --no-bar the desktop's own panel shows the battery. It reads one line
    from this file: percent, 1 while charging, and the thermal state (1 to 4).
-   The optional program learns when the iPad turns light or dark. */
+   Two optional programs learn when the iPad turns light or dark, and when
+   the file changed. */
 #define APPEARANCE "/usr/local/lib/rove/appearance"
+#define BATTERY "/usr/local/lib/rove/battery"
+static void tell(char *program, char *option, char *value) {
+    if (access(program, X_OK)) return;
+    char *command[] = {program, option, value, NULL};
+    g_spawn_async(NULL, command, NULL, G_SPAWN_STDOUT_TO_DEV_NULL | G_SPAWN_STDERR_TO_DEV_NULL, NULL, NULL, NULL, NULL);
+}
+
 static void publish_status(void) {
     static uint32_t written, look;
     uint32_t status = link_registers ? link_registers[HH_STATUS] & 0xffff : 0;
     unsigned level = status & HH_BATTERY;
     uint32_t now = status & (HH_LIGHT | HH_DARK);
-    if (now && now != look && !access(APPEARANCE, X_OK)) {
-        char *command[] = {APPEARANCE, "--ipad", now == HH_DARK ? "dark" : "light", NULL};
-        g_spawn_async(NULL, command, NULL, G_SPAWN_STDOUT_TO_DEV_NULL, NULL, NULL, NULL, NULL);
+    if (now && now != look) {
+        tell(APPEARANCE, "--ipad", now == HH_DARK ? "dark" : "light");
         look = now;
     }
     if (status == written || level > 100) return;
     char *path = g_build_filename(g_get_user_runtime_dir(), "henge-status", NULL);
     char *text = g_strdup_printf("%u %d %u\n", level, !!(status & HH_CHARGING), (status >> HH_THERMAL_SHIFT) & 7);
-    if (g_file_set_contents(path, text, -1, NULL)) written = status;
+    if (g_file_set_contents(path, text, -1, NULL)) {
+        written = status;
+        tell(BATTERY, "--changed", NULL);
+    }
     g_free(text);
     g_free(path);
 }
@@ -376,6 +386,7 @@ static gboolean update(gpointer unused) {
     (void)unused;
     gpu_reclaim();
     publish_status();
+    if (bare) return G_SOURCE_CONTINUE;
     static uint64_t previous, previous_idle;
     FILE *f = fopen("/proc/stat", "r");
     if (f) {
@@ -428,7 +439,7 @@ int main(int argc, char **argv) {
         return 0;
     }
     /* A desktop with its own panel wants the clipboard, status and controls, but not the bar. */
-    gboolean bare = argc == 2 && !strcmp(argv[1], "--no-bar");
+    bare = argc == 2 && !strcmp(argv[1], "--no-bar");
     gtk_init(&argc, &argv);
     if (!gtk_layer_is_supported()) return 1;
     /* Only the Hyprland session runs the shell that handles omarchy-menu. */
