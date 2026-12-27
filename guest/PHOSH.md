@@ -5,11 +5,10 @@ installs.
 
 ## Install
 
-Copy these into the app's **Shared** folder: `guest/install-phosh.sh`, `guest/sessions/phosh` and
-`guest/phoc/out/rove-phoc.tar.zst`. Then run this in the guest as `arch`:
+Copy `guest/phoc/out/rove-phoc.tar.zst` into the app's **Shared** folder. Then run this in the guest as `arch`:
 
 ```sh
-bash ~/Shared/install-phosh.sh
+guest/install-phosh.sh
 ```
 
 It downloads about 264 MB and uses 1.2 GB. It upgrades nothing, and it is safe to run again. The log is
@@ -17,20 +16,18 @@ It downloads about 264 MB and uses 1.2 GB. It upgrades nothing, and it is safe t
 
 ## Switch
 
-```sh
-mkdir -p ~/.config/rove
-echo phosh > ~/.config/rove/desktop   # or xfce
-systemctl reboot
-```
+Open **Switch to Phosh** in the app menu, or **Switch to XFCE** in Phosh. Both restart Linux, so save your work first.
+In a terminal, `rove-desktop phosh` and `rove-desktop xfce` do the same without asking.
 
-If Phosh does not start, Henge's recovery desktop does. Write `xfce` to the file there and restart.
+If Phosh does not start, Henge's recovery desktop does. Run `rove-desktop xfce` there.
 
 ## Use
 
 - Swipe down from the top edge for quick settings, and up from the bottom edge for apps and open windows.
+- Tap a text field for the on-screen keyboard. It opens even with a hardware keyboard, because Henge always reports one.
 - `arch` has no password, so Phosh never locks by itself. If you lock it, swipe up to get back in.
 - The iPad sets size and rotation. The rotation button in quick settings does nothing.
-- The battery shows 0%, because Linux cannot see the iPad's battery.
+- Quick settings shows the battery at 0%, because Linux cannot see the iPad's battery.
 
 ## What the installer changes for every desktop
 

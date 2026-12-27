@@ -5,6 +5,10 @@ Run these inside the guest as `arch`. Each one writes a log to `~/Shared` that e
 | Script | What it does |
 | --- | --- |
 | `install-xfce.sh` | Installs XFCE and makes it the desktop that starts at boot. Safe to run again. It upgrades nothing and leaves the tiling desktop installed. |
+| `install-layout.sh` | Adds the panel with system stats, the dock, Papirus icons, Breeze cursors, and light and dark modes that follow the iPad. Run it after `install-xfce.sh`. |
+| `install-manjaro.sh` | Adds [Manjaro's look and apps](MANJARO.md). |
+| `install-phosh.sh` | Adds [Phosh](PHOSH.md), a second desktop made for touch. |
+| `verify.sh` | Checks the running desktop. |
 | `remove-tiling.sh` | Prints what it would remove and keep: Hyprland, sway, Omarchy's shell and settings, and what only they need. |
 | `remove-tiling.sh --yes` | Removes it. Works only from a terminal in the running XFCE desktop. |
 
@@ -18,6 +22,11 @@ If that desktop fails, Henge's recovery desktop starts instead. To go straight t
 `touch ~/.config/henge-recovery` and restart. Delete the file to leave it.
 
 XFCE has no Wayland window manager of its own yet, so its windows are managed by Henge's build of labwc.
+
+## Light and dark
+
+The desktop follows the iPad. `rove-appearance light` or `rove-appearance dark` keeps one of them, and `rove-appearance auto`
+follows the iPad again. What each mode uses is in `layout/appearance.conf`, and a theme can bring its own.
 
 ## Putting a theme over it
 

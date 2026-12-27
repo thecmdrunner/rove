@@ -15,7 +15,7 @@ archive=$HOME/Shared/rove-phoc.tar.zst
 session=$here/sessions/phosh
 [[ -f $session ]] || session=$here/phosh
 [[ $(id -un) == arch ]] || { echo "Run this as arch."; exit 1; }
-for file in "$archive" "$session"; do
+for file in "$archive" "$session" "$here/rove-desktop"; do
     [[ -s $file ]] || { echo "Missing $file"; exit 1; }
 done
 put() { sudo install -Dm644 /dev/stdin "$1"; }
@@ -26,7 +26,7 @@ enabled() {
 
 echo "== packages"
 before=$(enabled)
-packages=(phosh stevia phosh-mobile-settings gnome-backgrounds hunspell-en_us)
+packages=(phosh stevia phosh-mobile-settings gnome-backgrounds hunspell-en_us zenity)
 # Start with the package lists that match this system. Refresh them only if the
 # mirror no longer has those files. Never upgrade what is installed: Henge's
 # libraries fit these versions.
@@ -64,12 +64,23 @@ fi
 
 echo "== session"
 sudo install -Dm755 "$session" /usr/local/lib/rove/sessions/phosh
+sudo install -Dm755 "$here/rove-desktop" /usr/local/bin/rove-desktop
+entry() { # NAME DESKTOP SHOWN-IN ICON: an app menu entry that switches desktops
+    printf '[Desktop Entry]\nType=Application\nName=Switch to %s\nComment=Restarts Linux\nExec=rove-desktop %s --ask\nIcon=%s\nCategories=System;\nOnlyShowIn=%s;\n' \
+        "$1" "$2" "$4" "$3" | put "/usr/share/applications/rove-switch-$2.desktop"
+}
+entry Phosh phosh XFCE phone
+entry XFCE xfce Phosh computer
 # arch has no password. Start unlocked, never lock on idle, and let a swipe open
 # the lock screen. Show every app, not only those made for phones. These defaults
-# apply in Phosh only.
+# apply in Phosh only. Henge always has a keyboard attached, which would keep the
+# on-screen one closed.
 put /usr/share/glib-2.0/schemas/99_rove.phosh.gschema.override <<'END'
 [mobi.phosh.shell:Phosh]
 app-filter-mode=[]
+
+[mobi.phosh.osk:Phosh]
+ignore-hw-keyboards=true
 
 [mobi.phosh.shell.lockscreen:Phosh]
 require-unlock=false

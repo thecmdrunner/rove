@@ -4,7 +4,19 @@
 
 Linux on the iPad that feels like it belongs there. It runs locally, with no jailbreak and no remote desktop.
 
-> **Status: design stage. There is nothing to install yet.** We have run Omarchy (Arch Linux with Hyprland) on an M5 iPad Pro using [henge-ngx](https://github.com/hartlco/henge-ngx): Metal graphics, network, keyboard, mouse and clipboard sync all work. Rove replaces that desktop with one made for touch.
+![The Rove desktop on an iPad Pro: a panel with network speed, processor, memory, battery and time, and a dock of apps](docs/desktop.png)
+
+> **Status: early, and it runs.** An M5 iPad Pro runs Rove's XFCE desktop today, with touch, a dock and light and dark modes. It is set up by hand, on top of a Linux system that Omarchy installed. There is no ready-made image yet.
+
+## What works today
+
+- A real desktop with ordinary, overlapping windows. No tiling.
+- Linux gets every finger as a real touch.
+- A dock for apps, and a panel with network speed, processor, memory, sound, battery and time.
+- The desktop turns light or dark with the iPad: theme, icons, cursor, wallpaper and terminal.
+- Two looks: Rove's own, and [Manjaro's XFCE edition](guest/MANJARO.md).
+- Chromium, Firefox, a terminal, coding agents and Tailscale.
+- Graphics through Metal, and a text clipboard shared with iPadOS.
 
 ## Who it's for
 
@@ -15,7 +27,7 @@ It's a personal project built around that one trip.
 ## Vision
 
 - **Touch first.** Swipe, pinch, long-press and type on screen. Linux sees real fingers, not a pretend mouse.
-- **Slim and fast.** A small Debian base that starts in seconds and carries only what it needs.
+- **Slim and fast.** A small base that starts in seconds and carries only what it needs.
 - **Leave the Mac at home.** It starts, runs and recovers with only the iPad.
 - **Fine on bad Wi-Fi.** Local work needs no network. Remote sessions survive a dropped connection or a switch to another app.
 - **Easy to hand over.** Clipboard, files and projects move between the iPad and the Mac.
@@ -29,13 +41,25 @@ It's a personal project built around that one trip.
 | --- | --- |
 | iPad app | henge-ngx, through [our fork](https://github.com/thecmdrunner/henge-ngx). It runs ARM Linux on the iPad's ARM chip, so there is no x86 emulation. |
 | Kernel | Henge's small Linux kernel, plus the few drivers Rove needs. |
-| System | Read-only Debian image. Two copies are kept, so an update can be undone. |
-| Your data | A separate disk that survives updates and resets. |
-| Desktop | [Phosh](https://phosh.mobi), GNOME's touch shell for phones and tablets. |
-| Apps | Flatpak for desktop apps. Command-line tools install into your home folder. Neither changes the system. |
+| System | Arch Linux ARM today. The plan is a read-only image with two copies, so an update can be undone. |
+| Your data | The plan is a separate disk that survives updates and resets. |
+| Desktop | XFCE, on the labwc compositor. [Phosh](https://phosh.mobi), GNOME's touch shell, is a second one to switch to. |
+| Apps | pacman and Pamac today. Flatpak once the system is read-only. |
 | Link to the Mac | Tailscale inside Linux, with sessions that reconnect. |
 
-Why Phosh rather than full GNOME or KDE Plasma? Phosh builds on wlroots 0.20, which Henge already patches to draw through Metal. GNOME Shell and Plasma have their own display code, and each would need its own port.
+Both desktops draw through wlroots 0.20, which Henge already patches to reach Metal. GNOME Shell and KDE Plasma have their own display code, and each would need its own port.
+
+## Set it up
+
+You need henge-ngx from [our fork](https://github.com/thecmdrunner/henge-ngx) (branch `rove`) on the iPad, with its Omarchy system installed. Copy `guest` and `brand` into Linux, then run these there as `arch`:
+
+```sh
+guest/install-xfce.sh       # the desktop
+guest/install-layout.sh     # panel, dock, light and dark modes
+guest/install-manjaro.sh    # optional: Manjaro's look and apps
+```
+
+Restart Linux to see it. [The guest guide](guest/README.md) covers removing the tiling desktop and changing the theme, and [Phosh](guest/PHOSH.md) has its own guide. `guest/verify.sh` checks the result.
 
 ## Hardware
 
@@ -43,12 +67,12 @@ What iPadOS lets an app reach decides most of this.
 
 | Feature | Outlook | Notes |
 | --- | --- | --- |
-| Multi-touch and gestures | Planned first | Henge currently turns touch into trackpad movement. |
+| Multi-touch | Works in tests | Up to 10 fingers. Tested with simulated touches so far, not real fingers. |
 | Keyboard, mouse, trackpad | Works today | |
-| Sound output | In Henge | Not tested by us yet. |
+| Sound output | In Henge | Linux finds the device. We have not listened to it yet. |
 | Clipboard | Works today | Text only, both ways, in our fork. |
 | Files | Works today | One folder shared with the Files app. |
-| Battery and temperature | Planned | Henge already sends both to Linux. They need to appear in the status bar. |
+| Battery | Works today | In the panel. Temperature is not shown yet. |
 | Apple Pencil | Planned | iPadOS reports pressure, tilt and hover. Linux drawing apps can use all three. |
 | Wi-Fi | Status only | Linux uses the iPad's connection. iPadOS has no general way for apps to scan for or manage networks, so you choose one, and sign in to café Wi-Fi, in iPadOS. |
 | USB drives | To explore | Possibly through the Files app. |
@@ -63,15 +87,14 @@ What iPadOS lets an app reach decides most of this.
 ## Roadmap
 
 1. **Start without the Mac.** Test the on-iPad helpers, and warn before the signature runs out.
-2. **Real touch.** Add a multi-touch screen to Henge and test it on the Omarchy setup we already have.
-3. **A day out.** Measure battery life, heat and sunlight readability. Make remote sessions reconnect.
-4. **First image.** Read-only Debian that starts into Phosh, with a separate data disk and safe updates.
-5. **Native feel.** On-screen keyboard, rotation, battery and smooth gestures.
-6. **Handover.** Projects and sessions that move between the iPad and the Mac.
-7. **Extras.** Pencil, then USB.
+2. **A day out.** Measure battery life, heat and sunlight readability. Make remote sessions reconnect.
+3. **Native feel.** On-screen keyboard, rotation and gestures, tried with real fingers.
+4. **First image.** A read-only system with a separate data disk and safe updates.
+5. **Handover.** Projects and sessions that move between the iPad and the Mac.
+6. **Extras.** Pencil, then USB.
 
 ## Credits
 
-Rove depends on [Henge](https://github.com/Leviidev/Henge) by Leviidev and [henge-ngx](https://github.com/hartlco/henge-ngx) by hartlco, who did the hard part.
+Rove depends on [Henge](https://github.com/Leviidev/Henge) by Leviidev and [henge-ngx](https://github.com/hartlco/henge-ngx) by hartlco, who did the hard part. The dock is [Crystal Dock](https://github.com/dangvd/crystal-dock), the icons are [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme), and the cursor is KDE's Breeze.
 
-Licensed under [GPL-2.0](LICENSE), like Henge. Rove is not affiliated with Apple. iPad and Apple Pencil are trademarks of Apple Inc.
+Licensed under [GPL-2.0](LICENSE), like Henge. Rove is not affiliated with Apple or Manjaro. iPad and Apple Pencil are trademarks of Apple Inc.
