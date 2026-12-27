@@ -20,7 +20,7 @@ install_missing() { # [--asdeps] PACKAGE...
 }
 
 build_dock() {
-    if [[ $(pacman -Q crystal-dock 2>/dev/null) == 'crystal-dock 2.16-6' ]]; then echo "The dock is already installed."; return; fi
+    if [[ $(pacman -Q crystal-dock 2>/dev/null) == 'crystal-dock 2.16-7' ]]; then echo "The dock is already installed."; return; fi
     local dir new
     dir=$(mktemp -d)
     cp "$here"/layout/{PKGBUILD,touch.patch} "$dir/"
