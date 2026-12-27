@@ -37,10 +37,33 @@ index 6141981..ab91450 100644
            desktopFile.wmClass().toLower().simplified().replace(" ", "").toStdString();
        if (!wmClass.empty()) {
 diff --git a/src/view/dock_panel.cc b/src/view/dock_panel.cc
-index dc82c94..f15f143 100644
+index dc82c94..cbda966 100644
 --- a/src/view/dock_panel.cc
 +++ b/src/view/dock_panel.cc
-@@ -725,6 +725,11 @@ void DockPanel::mouseMoveEvent(QMouseEvent* e) {
+@@ -713,7 +713,21 @@ void DockPanel::drawTooltip(QPainter& painter) {
+       x = std::min(x, maxWidth_ - tooltipWidth);
+       x = std::max(x, 0);
+       int y = isTop() ? maxHeight_ - tooltipSize_ / 2 : tooltipSize_ * 3 / 4;
+-      drawBorderedText(x, y, item->getLabel(), /*borderWidth*/ 2, Qt::black, Qt::white, &painter);
++      // The border alone takes 24 drawings of the text, so keep the picture for the next frames.
++      constexpr int kBorder = 2;
++      const auto scale = devicePixelRatioF();
++      const auto key = QString("%1 %2 %3").arg(font.pointSize()).arg(scale).arg(item->getLabel());
++      const QRect box = metrics.boundingRect(item->getLabel()).adjusted(-kBorder - 1, -kBorder - 1, kBorder + 1, kBorder + 1);
++      if (tooltipKey_ != key) {
++        tooltipKey_ = key;
++        tooltipPicture_ = QPixmap(box.size() * scale);
++        tooltipPicture_.setDevicePixelRatio(scale);
++        tooltipPicture_.fill(Qt::transparent);
++        QPainter picture(&tooltipPicture_);
++        picture.setFont(font);
++        drawBorderedText(-box.x(), -box.y(), item->getLabel(), kBorder, Qt::black, Qt::white, &picture);
++      }
++      painter.drawPixmap(x + box.x(), y + box.y(), tooltipPicture_);
+     } else {  // Vertical
+       // Do not draw tooltip for Vertical positions for now because the total
+       // area of the dock would take too much desktop space.
+@@ -725,6 +739,11 @@ void DockPanel::mouseMoveEvent(QMouseEvent* e) {
    const auto x = e->position().x();
    const auto y = e->position().y();
  
@@ -52,7 +75,7 @@ index dc82c94..f15f143 100644
    if (isEntering_) {
      // Don't do the parabolic zooming if the mouse is outside the minimized area.
      // Also don't do the parabolic zooming if the mouse is near the border.
-@@ -738,9 +743,20 @@ void DockPanel::mouseMoveEvent(QMouseEvent* e) {
+@@ -738,9 +757,20 @@ void DockPanel::mouseMoveEvent(QMouseEvent* e) {
      return;
    }
  
@@ -73,7 +96,7 @@ index dc82c94..f15f143 100644
  bool DockPanel::checkMouseEnter(int x, int y) {
    int x0, y0;
    if (position_ == PanelPosition::Bottom) {
-@@ -869,8 +885,13 @@ bool DockPanel::isEmpty() {
+@@ -869,8 +899,13 @@ bool DockPanel::isEmpty() {
  }
  
  void DockPanel::mousePressEvent(QMouseEvent* e) {
@@ -89,7 +112,7 @@ index dc82c94..f15f143 100644
    }
  
    if (activeItem_ >= 0 && activeItem_ < static_cast<int>(items_.size())) {
-@@ -1334,6 +1355,8 @@ void DockPanel::removeTask(void* window) {
+@@ -1334,6 +1369,8 @@ void DockPanel::removeTask(void* window) {
        if (items_[i]->shouldBeRemoved()) {
          items_.erase(items_.begin() + i);
          resizeTaskManager();
@@ -98,11 +121,28 @@ index dc82c94..f15f143 100644
        }
        return;
      }
+@@ -1864,7 +1901,7 @@ void DockPanel::setMask() {
+   } else {
+     QWidget::setMask(QRegion(0, 0, maxWidth_, maxHeight_));
+   }
+-  repaint();
++  update();
+ }
+ 
+ void DockPanel::updatePosition(PanelPosition position) {
 diff --git a/src/view/dock_panel.h b/src/view/dock_panel.h
-index 1a5e1bb..6956a6d 100644
+index 1a5e1bb..4d53648 100644
 --- a/src/view/dock_panel.h
 +++ b/src/view/dock_panel.h
-@@ -270,6 +270,7 @@ class DockPanel : public QWidget {
+@@ -30,6 +30,7 @@
+ #include <QMessageBox>
+ #include <QMouseEvent>
+ #include <QPaintEvent>
++#include <QPixmap>
+ #include <QPoint>
+ #include <QRect>
+ #include <QSize>
+@@ -270,6 +271,7 @@ class DockPanel : public QWidget {
    virtual void wheelEvent(QWheelEvent* e) override;
    virtual void enterEvent(QEnterEvent* e) override;
    virtual void leaveEvent(QEvent* e) override;
@@ -110,3 +150,12 @@ index 1a5e1bb..6956a6d 100644
    virtual void dragEnterEvent(QDragEnterEvent* e) override;
    virtual void dragMoveEvent(QDragMoveEvent* e) override;
    virtual void dropEvent(QDropEvent* e) override;
+@@ -500,6 +502,8 @@ class DockPanel : public QWidget {
+   // For recording the mouse position before doing entering animation
+   // so that we can show the correct tooltip at the end of it.
+   int mouseX_;
++  QString tooltipKey_;
++  QPixmap tooltipPicture_;
+   int mouseY_;
+ 
+   friend class KeyboardLayout;  // for accessing EditKeyboardLayoutDialog.
