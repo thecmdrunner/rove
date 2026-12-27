@@ -1,6 +1,6 @@
 # Start Rove without the Mac
 
-iPadOS lets an app run Linux only after a paired computer approves it. Rove pairs the iPad with itself, so you need no computer. You do this once.
+iPadOS lets an app run Linux only after a paired computer approves it. Rove pairs the iPad with itself, so you need no computer. You do this once. It works: on an M5 iPad Pro with iPadOS 27.2, Linux was up 20 seconds after the code was typed in.
 
 ## Before you start
 
@@ -11,7 +11,7 @@ iPadOS lets an app run Linux only after a paired computer approves it. Rove pair
 ## Approve it once
 
 1. Open Rove and tap **Start**, then **Begin**. Allow what the iPad asks.
-2. Tap **Open Settings**. Go to **Privacy & Security**, then **Developer Mode**, and tap **Pair with Rove** at the bottom.
+2. Tap **Open Settings**. Go to **Privacy & Security**, then **Developer Mode**, and tap **Pair with Rove** at the bottom. The button may leave you elsewhere in Settings; search there for Developer Mode.
 3. Type in the code. Rove shows it in a notification too.
 4. Go back to Rove and allow the VPN when the iPad asks. The first time, Rove also downloads a file from Apple. Then Linux starts.
 

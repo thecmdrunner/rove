@@ -8,7 +8,6 @@
 Run `./build.py` from anywhere. Needs uv and rsvg-convert (librsvg).
 """
 import json
-import math
 import re
 import shutil
 import subprocess
@@ -23,6 +22,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent
 T = json.loads((ROOT / "tokens.json").read_text())
 DARK, LIGHT, ART = (T["color"][k] for k in ("dark", "light", "art"))
+CAP = 0.7  # the height of Figtree's capitals, in em
 WEIGHT, SIZE, RADIUS, SPACE = T["type"]["weight"], T["type"]["size"], T["radius"], T["space"]
 
 
@@ -51,7 +51,7 @@ def num(v):
 
 def text(s, size, x, y, weight, fill, tracking=T["type"]["tracking"]["display"]):
     """Returns `s` as one outlined path, and the x position where it ends."""
-    file = str(ROOT / "fonts/SchibstedGrotesk[wght].ttf")
+    file = str(ROOT / "fonts/Figtree[wght].ttf")
     shaper = hb.Font(hb.Face(hb.Blob.from_file_path(file)))
     shaper.set_variations({"wght": weight})
     buf = hb.Buffer()
@@ -70,104 +70,70 @@ def text(s, size, x, y, weight, fill, tracking=T["type"]["tracking"]["display"])
     return f'<path fill="{fill}" d="{d}"/>', x - tracking * size
 
 
-# The mark: a shell tilde (home) that is also a wave, with the sun above it.
-# All numbers are for a 456 x 361 box.
-R, W, TAIL = 88, 104, 36
-MARK_W, MARK_H, MID = 4 * R + W, 361, 221
+# The mark: a heavy R whose stem stands apart under the top bar, like a terminal's cursor. Drawn in a 206 x 240 box.
+MARK_W, MARK_H = 206, 240
+STEM = "M0 68H54V240H0Z"
+BODY = "M0 0H122A79 79 0 0 1 144 154.9L206 240H142L80 156V104H122A25 25 0 0 0 122 54H0Z"
 
 
-def mark(wave, sun, x=0, y=0, scale=1.0):
-    o, i, c = R + W / 2, R - W / 2, W / 2
-    d = (
-        f"M0 {MID}a{o} {o} 0 0 1 {2 * o} 0a{i} {i} 0 0 0 {2 * i} 0v-{TAIL}a{c} {c} 0 0 1 {W} 0v{TAIL}"
-        f"a{o} {o} 0 0 1 -{2 * o} 0a{i} {i} 0 0 0 -{2 * i} 0v{TAIL}a{c} {c} 0 0 1 -{W} 0z"
-    )
-    d = re.sub(r"(\d)\.0\b", r"\1", d)
-    return (
-        f'<g transform="translate({num(x)} {num(y)}) scale({num(scale * 1000)}e-3)">'
-        f'<path fill="{wave}" d="{d}"/><circle fill="{sun}" cx="{W // 2 + 3 * R}" cy="66" r="66"/></g>'
-    )
+def mark(fill, x=0, y=0, height=MARK_H):
+    return f'<path fill="{fill}" transform="translate({num(x)} {num(y)}) scale({height / MARK_H:.5f})" d="{STEM}{BODY}"/>'
 
 
-def lockup(ink, x, y, height):
-    """Mark and wordmark side by side. `height` is the cap height of the word."""
-    size = height / 0.7
-    scale = height * 1.12 / MARK_H
-    body = mark(ink, ART["sun"], x, y - MARK_H * scale, scale)
-    word, end = text("Rove", size, x + MARK_W * scale + height * 0.36, y, WEIGHT["display"], ink)
-    return body + "\n" + word, end
+def wordmark(ink, x, y, height):
+    """The mark is the R of the name. `height` is its height, and `y` the baseline."""
+    size = height / CAP
+    word, end = text("ove", size, x + (MARK_W + 3) * height / MARK_H, y, WEIGHT["display"], ink)
+    return mark(ink, x, y - height, height) + "\n" + word, end
+
+
+def gradient(name, *stops, along='x2="0" y2="1"'):
+    body = "".join(f'<stop offset="{at}" stop-color="{color}"/>' for at, color in stops)
+    return f'<linearGradient id="{name}" {along}>{body}</linearGradient>'
 
 
 def logos():
     for name, ink in (("dark", DARK["text"]), ("light", LIGHT["text"])):
-        write(f"logo/mark-{name}.svg", svg(512, 512, mark(ink, ART["sun"], 28, 80), "Rove"))
-        word, end = text("Rove", 200, 8, 168, WEIGHT["display"], ink)
-        write(f"logo/wordmark-{name}.svg", svg(round(end + 8), 192, word, "Rove"))
-        both, end = lockup(ink, 24, 184, 140)
-        write(f"logo/lockup-{name}.svg", svg(round(end + 24), 208, both, "Rove"))
-    s = 1.5
-    icon = (
-        f'<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="{ART["shallows"]}"/>'
-        f'<stop offset=".45" stop-color="{ART["lagoon"]}"/><stop offset="1" stop-color="{ART["tide"]}"/></linearGradient></defs>'
-        f'<rect width="1024" height="1024" fill="url(#g)"/>'
-        + mark(DARK["base"], ART["sun"], (1024 - MARK_W * s) / 2, (1024 - MARK_H * s) / 2, s)
+        write(f"logo/mark-{name}.svg", svg(512, 512, mark(ink, (512 - 352 * MARK_W / MARK_H) / 2, 80, 352), "Rove"))
+        word, end = wordmark(ink, 16, 176, 160)
+        write(f"logo/wordmark-{name}.svg", svg(round(end + 16), 192, word, "Rove"))
+    high = 500
+    icon = f'<rect width="1024" height="1024" fill="{ART["ink"]}"/>' + mark(
+        "#FFFFFF", (1024 - high * MARK_W / MARK_H) / 2, (1024 - high) / 2, high
     )
     png(write("logo/app-icon.svg", svg(1024, 1024, icon, "Rove")), 1024, opaque=True)
 
 
-def tide(cx, cy, r, colors, slope=52, half_waves=3):
-    """The mark's wave as nested tide lines, with the sun sitting in the trough right of (cx, cy)."""
-    sin, cos = math.sin(math.radians(slope)), math.cos(math.radians(slope))
-    step = 2 * r * sin
-    x = -half_waves * step
-    d = f"M{num(x)} 0" + "".join(
-        f"a{r} {r} 0 0 {(i + half_waves) % 2} {num(step)} 0" for i in range(2 * half_waves)
-    )
-    band = 2 * r / len(colors)
-    lines = "".join(
-        f'<path d="{d}" stroke="{c}" stroke-width="{num(2 * r - i * band)}"/>' for i, c in enumerate(colors)
-    )
-    sun = f'<circle cx="{num(step / 2)}" cy="{num(-r * (cos + 0.42))}" r="{num(r * 0.58)}" fill="{ART["sun"]}"/>'
-    return f'<g transform="translate({cx} {cy})" fill="none">{lines}{sun}</g>'
-
-
-WAVES = {
-    "dark": (DARK["base"], [ART[k] for k in ("abyss", "deep", "tide", "lagoon", "shallows")]),
-    "light": (LIGHT["surface"], [ART[k] for k in ("foam", "shallows", "lagoon", "tide", "deep")]),
-}
-
-
 def wallpapers():
-    for name, (ground, colors) in WAVES.items():
-        for shape, w, h, cx, cy, r in (
-            ("landscape", 2752, 2064, 1500, 1420, 560),
-            ("portrait", 2064, 2752, 1000, 1960, 520),
+    for name, ground, stops in (
+        ("dark", DARK["base"], ((0, ART["blue"]), (0.55, ART["night"]), (1, ART["ink"]))),
+        ("light", LIGHT["surface"], ((0, ART["blue"]), (0.6, ART["sky"]), (1, ART["ice"]))),
+    ):
+        for shape, w, h, x, y, high in (
+            ("landscape", 2752, 2064, 760, -260, 2900),
+            ("portrait", 2064, 2752, 180, 300, 2900),
         ):
-            body = f'<rect width="{w}" height="{h}" fill="{ground}"/>' + tide(cx, cy, r, colors)
+            body = (
+                f'<defs>{gradient("g", *stops)}</defs><rect width="{w}" height="{h}" fill="{ground}"/>'
+                + mark("url(#g)", x, y, high)
+            )
             png(write(f"wallpapers/rove-{name}-{shape}.svg", svg(w, h, body)), w, opaque=True)
 
 
 def header():
-    w, h = 1280, 520
-    ink, pad = DARK["text"], SPACE[7]
-    logo, _ = lockup(ink, pad, pad + 40, 40)
+    w, h, pad = 1280, 560, 72
     lines = "".join(
-        text(s, SIZE["hero"], pad - 4, 270 + i * SIZE["hero"], WEIGHT["display"], ink)[0]
-        for i, s in enumerate(("Leave the", "laptop at home"))
+        text(s, SIZE["hero"], pad - 5, 212 + i * 92, WEIGHT["display"], "#FFFFFF")[0]
+        for i, s in enumerate(("Leave the", "laptop", "at home"))
     )
-    sub = text("Real Linux, running locally on your iPad.", 24, pad, 416, WEIGHT["body"], DARK["muted"], 0)[0]
-    k = 0.26
+    sub = text("Real Linux, running locally on your iPad.", 26, pad, 482, WEIGHT["label"], "#FFFFFF", 0)[0]
     body = (
+        f'<defs>{gradient("g", (0, ART["blue"]), (0.55, ART["night"]), (1, ART["ink"]))}</defs>'
         f'<clipPath id="page"><rect width="{w}" height="{h}" rx="{RADIUS["sheet"]}"/></clipPath>'
-        f'<clipPath id="screen"><rect width="2752" height="2064" rx="{RADIUS["card"] / k:.0f}"/></clipPath>'
-        f'<g clip-path="url(#page)"><rect width="{w}" height="{h}" fill="{DARK["base"]}"/>'
-        f'<rect x="684" y="68" width="739" height="560" rx="{RADIUS["sheet"]}" fill="{DARK["pressed"]}"/>'
-        f'<g transform="translate(696 80) scale({k})" clip-path="url(#screen)">'
-        f'<rect width="2752" height="2064" fill="{DARK["base"]}"/>{tide(1120, 1180, 500, WAVES["dark"][1])}</g>'
-        f"{logo}{lines}{sub}</g>"
+        f'<g clip-path="url(#page)"><rect width="{w}" height="{h}" fill="url(#g)"/>'
+        f'{mark("#FFFFFF", 712, 84, 640)}{lines}<g opacity=".72">{sub}</g></g>'
     )
-    source = write("src/header.svg", svg(w, h, body))
-    png(source, w * 2, ROOT / "header.png")
+    png(write("src/header.svg", svg(w, h, body)), w * 2, ROOT / "header.png")
 
 
 def fill(template, values):
@@ -222,7 +188,7 @@ def themes():
             "label": WEIGHT["label"],
             "title": WEIGHT["title"],
             "palette": ";".join(T["color"]["terminal"][mode]),
-            "shadow": "#00000080" if mode == "dark" else "#0B121433",
+            "shadow": "#00000080" if mode == "dark" else "#00000033",
         }
         out = f"themes/{name}"
         shutil.rmtree(ROOT / out, ignore_errors=True)

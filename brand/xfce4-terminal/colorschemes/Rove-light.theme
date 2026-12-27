@@ -1,13 +1,13 @@
 [Scheme]
 Name=Rove-light
-ColorForeground=#0B1214
+ColorForeground=#000000
 ColorBackground=#FFFFFF
 ColorCursorUseDefault=FALSE
-ColorCursor=#006D68
+ColorCursor=#2743E0
 ColorCursorForeground=#FFFFFF
 ColorSelectionUseDefault=FALSE
-ColorSelectionBackground=#006D68
+ColorSelectionBackground=#2743E0
 ColorSelection=#FFFFFF
 ColorBoldUseDefault=TRUE
 TabActivityColor=#855300
-ColorPalette=#0B1214;#B9203A;#1C6E37;#855300;#1259A8;#8A2E96;#006D68;#4A5E62;#4A5E62;#9C1730;#155A2C;#6E4400;#0D4888;#712279;#005A56;#0B1214
+ColorPalette=#000000;#B9203A;#1C6E37;#855300;#2743E0;#8A2E96;#006A7A;#505863;#505863;#9C1730;#155A2C;#6E4400;#1B30B0;#712279;#005563;#000000

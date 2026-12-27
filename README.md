@@ -1,4 +1,4 @@
-![Rove: leave the laptop at home. Real Linux, running locally on your iPad. A tablet shows an orange sun over teal waves.](brand/header.png)
+![Rove: leave the laptop at home. Real Linux, running locally on your iPad. An iPad shows Rove's start screen.](brand/header.png)
 
 # Rove
 
@@ -8,11 +8,10 @@ Linux on the iPad that feels like it belongs there. It runs locally, with no jai
 
 > **Status: early, and it runs.** An M5 iPad Pro runs Rove's XFCE desktop today, with touch, a dock and light and dark modes. It is set up by hand, on top of a Linux system that Omarchy installed. There is no ready-made image yet.
 
-![Rove's start screen: an orange sun behind teal waves, the words Linux is ready, and a Start button](docs/start.png)
-
 ## What works today
 
 - One app, one screen: install Linux, start it, shut it down.
+- No Mac needed to start: Rove approves itself on the iPad, once.
 - A real desktop with ordinary, overlapping windows. No tiling.
 - Touch reaches Linux as real touches, up to three fingers at once. A tap with four opens the app's own controls.
 - A dock for apps, and a panel with network speed, processor, memory, sound, battery and time.
@@ -83,13 +82,13 @@ What iPadOS lets an app reach decides most of this.
 
 ## Limits to know about
 
-- **Starting needs a helper.** iPadOS lets an app run generated code only after a debugger approves it. We use a connected Mac for that on each cold start. The app can also do it [on the iPad alone](docs/without-the-mac.md), which we have not tried end to end yet.
-- **No App Store.** You sign and install the app yourself. With a free Apple account, the signature lasts 7 days and the app can't start Linux by itself. A paid one lasts up to a year.
+- **One approval, once.** iPadOS lets an app run generated code only after a paired computer approves it. Rove pairs the iPad with itself, in [three steps](docs/without-the-mac.md). After that it starts Linux by itself, with no Mac. This needs a build signed with a paid Apple account.
+- **No App Store.** You sign and install the app yourself. With a free Apple account, the signature lasts 7 days and the app needs a connected Mac for each start. A paid one lasts up to a year.
 - **Linux pauses in the background.** iPadOS suspends it when you switch to another app, so long jobs belong on the Mac.
 
 ## Roadmap
 
-1. **Start without the Mac.** Try [the on-iPad helper](docs/without-the-mac.md) for real, and warn before the signature runs out.
+1. **Keep starting.** Warn before the signature or the pairing runs out.
 2. **A day out.** Measure battery life, heat and sunlight readability. Make remote sessions reconnect.
 3. **Native feel.** On-screen keyboard, rotation and gestures, tried with real fingers.
 4. **First image.** A read-only system with a separate data disk and safe updates.

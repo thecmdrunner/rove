@@ -2,61 +2,61 @@
 # Title bar height is button height plus twice the padding: 36 + 2 x 2 = 40.
 
 border.width: 1
-window.active.border.color: #6B8388
-window.inactive.border.color: #D2DDDC
+window.active.border.color: #717985
+window.inactive.border.color: #DADDE3
 window.active.indicator.toggled-keybind.color: #855300
 
 window.titlebar.padding.width: 8
 window.titlebar.padding.height: 2
 window.active.title.bg: Solid
-window.active.title.bg.color: #F0F5F4
+window.active.title.bg.color: #F4F5F7
 window.inactive.title.bg: Solid
 window.inactive.title.bg.color: #FFFFFF
-window.active.label.text.color: #0B1214
-window.inactive.label.text.color: #4A5E62
+window.active.label.text.color: #000000
+window.inactive.label.text.color: #505863
 window.label.text.justify: Left
 
 window.button.width: 36
 window.button.height: 36
 window.button.spacing: 4
-window.button.hover.bg.color: #D2DDDC
+window.button.hover.bg.color: #DADDE3
 window.button.hover.bg.corner-radius: 18
-window.active.button.unpressed.image.color: #0B1214
-window.inactive.button.unpressed.image.color: #4A5E62
+window.active.button.unpressed.image.color: #000000
+window.inactive.button.unpressed.image.color: #505863
 
 window.active.shadow.size: 40
 window.inactive.shadow.size: 20
-window.active.shadow.color: #0B121433
-window.inactive.shadow.color: #0B121433
+window.active.shadow.color: #00000033
+window.inactive.shadow.color: #00000033
 
 menu.overlap.x: 0
 menu.overlap.y: 0
 menu.width.min: 200
 menu.width.max: 360
 menu.border.width: 1
-menu.border.color: #6B8388
+menu.border.color: #717985
 menu.items.padding.x: 16
 menu.items.padding.y: 12
-menu.items.bg.color: #F0F5F4
-menu.items.text.color: #0B1214
-menu.items.active.bg.color: #006D68
+menu.items.bg.color: #F4F5F7
+menu.items.text.color: #000000
+menu.items.active.bg.color: #2743E0
 menu.items.active.text.color: #FFFFFF
 menu.separator.width: 1
 menu.separator.padding.width: 16
 menu.separator.padding.height: 4
-menu.separator.color: #D2DDDC
+menu.separator.color: #DADDE3
 menu.title.bg.color: #FFFFFF
-menu.title.text.color: #4A5E62
+menu.title.text.color: #505863
 menu.title.text.justify: Left
 
-osd.bg.color: #F0F5F4
-osd.border.color: #6B8388
+osd.bg.color: #F4F5F7
+osd.border.color: #717985
 osd.border.width: 1
-osd.label.text.color: #0B1214
+osd.label.text.color: #000000
 osd.workspace-switcher.boxes.width: 24
 osd.workspace-switcher.boxes.height: 24
 osd.window-switcher.preview.border.width: 2
-osd.window-switcher.preview.border.color: #006D68
+osd.window-switcher.preview.border.color: #2743E0
 
 # labwc 0.8 names
 osd.window-switcher.width: 640
@@ -71,12 +71,12 @@ osd.window-switcher.style-classic.padding: 8
 osd.window-switcher.style-classic.item.padding.x: 16
 osd.window-switcher.style-classic.item.padding.y: 12
 osd.window-switcher.style-classic.item.active.border.width: 2
-osd.window-switcher.style-classic.item.active.border.color: #006D68
+osd.window-switcher.style-classic.item.active.border.color: #2743E0
 osd.window-switcher.style-thumbnail.padding: 12
-osd.window-switcher.style-thumbnail.item.active.border.color: #006D68
+osd.window-switcher.style-thumbnail.item.active.border.color: #2743E0
 
-snapping.overlay.region.bg.color: #006D6840
-snapping.overlay.edge.bg.color: #006D6840
-snapping.overlay.region.border.color: #006D68
-snapping.overlay.edge.border.color: #006D68
-magnifier.border.color: #006D68
+snapping.overlay.region.bg.color: #2743E040
+snapping.overlay.edge.bg.color: #2743E040
+snapping.overlay.region.border.color: #2743E0
+snapping.overlay.edge.border.color: #2743E0
+magnifier.border.color: #2743E0

@@ -2,67 +2,67 @@
    Built from brand/tokens.json by brand/build.py. */
 @import url("resource:///org/gtk/libgtk/theme/Default/Default-dark.css");
 
-window.background, .background { background-color: #0B1214; color: #F3F8F7; }
-headerbar { min-height: 44px; background: #141E21; color: #F3F8F7; border-color: #2A3A3F; box-shadow: none; }
-.view, textview > text, listview, columnview, iconview { background-color: #0B1214; color: #F3F8F7; }
+window.background, .background { background-color: #000000; color: #FFFFFF; }
+headerbar { min-height: 44px; background: #131518; color: #FFFFFF; border-color: #2D3137; box-shadow: none; }
+.view, textview > text, listview, columnview, iconview { background-color: #000000; color: #FFFFFF; }
 
-button { min-height: 28px; padding: 4px 16px; border-radius: 999px; border: none; background: #1E2B2F; color: #F3F8F7; box-shadow: none; }
+button { min-height: 28px; padding: 4px 16px; border-radius: 999px; border: none; background: #1F2226; color: #FFFFFF; box-shadow: none; }
 button.image-button { min-width: 28px; padding: 4px; }
-button:hover, button:active, button:checked, headerbar button:checked, headerbar stackswitcher > button:checked, headerbar button.toggle:checked { background: #2A3A3F; }
+button:hover, button:active, button:checked, headerbar button:checked, headerbar stackswitcher > button:checked, headerbar button.toggle:checked { background: #2D3137; }
 button.flat { background: transparent; }
-button.flat:hover { background: #2A3A3F; }
-link, button.link, button.link > label { color: #2FD0C0; }
-button.suggested-action { background: #F3F8F7; color: #0B1214; }
-button.destructive-action { background: #FF7F87; color: #0B1214; }
-button:disabled, button:disabled:checked, button:disabled:backdrop { background: #141E21; color: #A3B5B7; }
-button:backdrop:not(:disabled):not(.suggested-action):not(.destructive-action) { color: #F3F8F7; }
-button:checked:backdrop, headerbar stackswitcher > button:checked:backdrop, headerbar button.toggle:checked:backdrop { background: #2A3A3F; }
-button:focus-visible, switch:focus-visible, entry:focus-within { outline-color: #2FD0C0; }
+button.flat:hover { background: #2D3137; }
+link, button.link, button.link > label { color: #6480FF; }
+button.suggested-action { background: #FFFFFF; color: #000000; }
+button.destructive-action { background: #FF7F87; color: #000000; }
+button:disabled, button:disabled:checked, button:disabled:backdrop { background: #131518; color: #A0A7B1; }
+button:backdrop:not(:disabled):not(.suggested-action):not(.destructive-action) { color: #FFFFFF; }
+button:checked:backdrop, headerbar stackswitcher > button:checked:backdrop, headerbar button.toggle:checked:backdrop { background: #2D3137; }
+button:focus-visible, switch:focus-visible, entry:focus-within { outline-color: #6480FF; }
 
-entry, spinbutton:not(.vertical) { min-height: 36px; border-radius: 12px; border: 1px solid #6B8388; background: #141E21; color: #F3F8F7; box-shadow: none; }
+entry, spinbutton:not(.vertical) { min-height: 36px; border-radius: 12px; border: 1px solid #79818C; background: #131518; color: #FFFFFF; box-shadow: none; }
 entry { padding: 0 12px; }
-entry:disabled, spinbutton:disabled:not(.vertical) { border-color: #2A3A3F; background: #0B1214; color: #A3B5B7; }
+entry:disabled, spinbutton:disabled:not(.vertical) { border-color: #2D3137; background: #000000; color: #A0A7B1; }
 spinbutton:not(.vertical) { padding: 0; }
 spinbutton > text { min-height: 34px; padding: 0 12px; background: transparent; }
-spinbutton > button.image-button { min-width: 36px; padding: 0; border-left: 1px solid #2A3A3F; border-radius: 0; background: transparent; }
+spinbutton > button.image-button { min-width: 36px; padding: 0; border-left: 1px solid #2D3137; border-radius: 0; background: transparent; }
 .linked:not(.vertical) > entry:first-child { border-radius: 12px 0 0 12px; }
 .linked:not(.vertical) > button:not(:first-child):not(:last-child) { border-radius: 0; }
 .linked:not(.vertical) > button:first-child:not(:only-child) { border-radius: 18px 0 0 18px; }
 .linked:not(.vertical) > button:last-child:not(:only-child) { border-radius: 0 18px 18px 0; }
 
-notebook, notebook > stack:not(:only-child) { background: #0B1214; }
-notebook > header { padding: 4px; border-color: #2A3A3F; background: #141E21; }
-notebook > header > tabs > tab { min-height: 28px; padding: 4px 16px; margin: 0 2px; border: none; border-radius: 999px; color: #A3B5B7; }
+notebook, notebook > stack:not(:only-child) { background: #000000; }
+notebook > header { padding: 4px; border-color: #2D3137; background: #131518; }
+notebook > header > tabs > tab { min-height: 28px; padding: 4px 16px; margin: 0 2px; border: none; border-radius: 999px; color: #A0A7B1; }
 notebook > header.top > tabs > tab, notebook > header.bottom > tabs > tab, notebook > header.left > tabs > tab, notebook > header.right > tabs > tab,
 notebook > header.top > tabs > tab:hover, notebook > header.bottom > tabs > tab:hover, notebook > header.left > tabs > tab:hover, notebook > header.right > tabs > tab:hover,
 notebook > header.top > tabs > tab:checked, notebook > header.bottom > tabs > tab:checked, notebook > header.left > tabs > tab:checked, notebook > header.right > tabs > tab:checked { box-shadow: none; }
-notebook > header > tabs > tab:hover { background: #1E2B2F; color: #F3F8F7; }
-notebook > header > tabs > tab:checked { background: #2A3A3F; color: #F3F8F7; }
-entry:focus-within { border-color: #2FD0C0; outline: 1px solid #2FD0C0; outline-offset: -1px; }
+notebook > header > tabs > tab:hover { background: #1F2226; color: #FFFFFF; }
+notebook > header > tabs > tab:checked { background: #2D3137; color: #FFFFFF; }
+entry:focus-within { border-color: #6480FF; outline: 1px solid #6480FF; outline-offset: -1px; }
 
-popover > contents { background: #141E21; color: #F3F8F7; border: 1px solid #6B8388; border-radius: 20px; padding: 8px; }
+popover > contents { background: #131518; color: #FFFFFF; border: 1px solid #79818C; border-radius: 20px; padding: 8px; }
 popover modelbutton { min-height: 36px; padding: 4px 12px; border-radius: 12px; }
-popover modelbutton:hover { background: #2A3A3F; }
+popover modelbutton:hover { background: #2D3137; }
 
 row { min-height: 36px; }
-row:selected, .view:selected, selection, text > selection, text > selection:focus-within, entry > text > selection:focus-within, spinbutton:not(.vertical) > text > selection:focus-within, textview > text > selection, textview > text > selection:focus-within, flowboxchild:selected { background-color: #2FD0C0; color: #0B1214; }
+row:selected, .view:selected, selection, text > selection, text > selection:focus-within, entry > text > selection:focus-within, spinbutton:not(.vertical) > text > selection:focus-within, textview > text > selection, textview > text > selection:focus-within, flowboxchild:selected { background-color: #6480FF; color: #000000; }
 
-check, radio { min-width: 20px; min-height: 20px; border: 1px solid #6B8388; background: #141E21; box-shadow: none; }
-check:checked, check:indeterminate, radio:checked, radio:indeterminate, switch:checked { background: #2FD0C0; border-color: #2FD0C0; color: #0B1214; }
-switch { border: 1px solid #6B8388; border-radius: 999px; background: #1E2B2F; }
-switch > slider { min-width: 26px; min-height: 26px; border: none; border-radius: 999px; background: #F3F8F7; box-shadow: none; }
-switch:disabled { border-color: #2A3A3F; background: #141E21; }
-switch:disabled > slider { background: #6B8388; }
-switch:checked > slider { background: #0B1214; }
-columnview > header > button, treeview.view > header > button { border-radius: 0; background: #0B1214; color: #A3B5B7; }
+check, radio { min-width: 20px; min-height: 20px; border: 1px solid #79818C; background: #131518; box-shadow: none; }
+check:checked, check:indeterminate, radio:checked, radio:indeterminate, switch:checked { background: #6480FF; border-color: #6480FF; color: #000000; }
+switch { border: 1px solid #79818C; border-radius: 999px; background: #1F2226; }
+switch > slider { min-width: 26px; min-height: 26px; border: none; border-radius: 999px; background: #FFFFFF; box-shadow: none; }
+switch:disabled { border-color: #2D3137; background: #131518; }
+switch:disabled > slider { background: #79818C; }
+switch:checked > slider { background: #000000; }
+columnview > header > button, treeview.view > header > button { border-radius: 0; background: #000000; color: #A0A7B1; }
 check { border-radius: 6px; }
-scale > trough, progressbar > trough, levelbar > trough { background: #2A3A3F; border: none; border-radius: 999px; }
-scale > trough > slider { min-width: 24px; min-height: 24px; margin: -10px; border: none; border-radius: 999px; background: #F3F8F7; box-shadow: 0 0 0 3px #0B1214; }
-scale:disabled > trough > slider { background: #6B8388; }
+scale > trough, progressbar > trough, levelbar > trough { background: #2D3137; border: none; border-radius: 999px; }
+scale > trough > slider { min-width: 24px; min-height: 24px; margin: -10px; border: none; border-radius: 999px; background: #FFFFFF; box-shadow: 0 0 0 3px #000000; }
+scale:disabled > trough > slider { background: #79818C; }
 scale.horizontal > trough { min-height: 6px; }
 scale.vertical > trough { min-width: 6px; }
 levelbar > trough > block.empty { border: none; background: transparent; }
-levelbar > trough > block:not(.empty), levelbar > trough > block.high { border: none; background: #2FD0C0; }
-scale > trough > highlight, progressbar > trough > progress { background: #2FD0C0; border: none; border-radius: 999px; }
+levelbar > trough > block:not(.empty), levelbar > trough > block.high { border: none; background: #6480FF; }
+scale > trough > highlight, progressbar > trough > progress { background: #6480FF; border: none; border-radius: 999px; }
 progressbar > trough > progress, scale > trough > highlight { min-width: 6px; min-height: 6px; margin: 0; }
-tooltip { background: #1E2B2F; color: #F3F8F7; border-radius: 8px; }
+tooltip { background: #1F2226; color: #FFFFFF; border-radius: 8px; }

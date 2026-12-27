@@ -4,7 +4,7 @@
   <theme>
     <name>Rove</name>
     <cornerRadius>6</cornerRadius>
-    <font name="Schibsted Grotesk" size="11"/>
+    <font name="Figtree" size="11"/>
     <titlebar><layout>icon:iconify,max,close</layout></titlebar>
   </theme>
   <placement><policy>cascade</policy></placement>
