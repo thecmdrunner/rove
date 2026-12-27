@@ -1,0 +1,41 @@
+#!/bin/bash
+# Starts the desktop named in ~/.config/rove/desktop (default: xfce) on Henge's display.
+# ~/.bash_profile runs this once per login on tty1. If the desktop dies, Henge's labwc
+# recovery desktop starts in its place. That one is not retried, so nothing here can loop.
+# The display and GPU setup matches /usr/local/bin/henge-session.
+set -u
+export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin"
+export XDG_SESSION_TYPE=wayland LIBSEAT_BACKEND=logind
+export XCURSOR_THEME=Adwaita XCURSOR_SIZE=24
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}"
+if zone=$(henge-helper --timezone); then export TZ="$zone"; fi
+if [[ -r /dev/henge-video ]]; then export LIBVA_DRIVER_NAME=henge; fi
+henge-helper --probe || { echo "Henge Metal display required"; exit 1; }
+export HENGE_METAL=1
+if [[ ! -e "$HOME/.config/henge-software-gl" ]] && henge-helper --gpu-probe; then
+    export HENGE_OPENGL=1 MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink
+    export LIBGL_KOPPER_DRI2=1 ZINK_DEBUG=quiet __GLX_VENDOR_LIBRARY_NAME=henge
+    export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/local/lib/henge/gl/share/glvnd/egl_vendor.d/50_henge.json
+fi
+# Henge's patched wlroots draws through its headless output. Sessions load that library with
+# ld.so --library-path /usr/local/lib/henge, as the recovery desktop below does.
+export WLR_RENDERER=pixman WLR_NO_HARDWARE_CURSORS=1 WLR_BACKENDS="${WLR_BACKENDS:-headless,libinput}"
+export WLR_HEADLESS_OUTPUTS=1 WLR_SCENE_DISABLE_DIRECT_SCANOUT=1
+
+name=$(head -n1 "$HOME/.config/rove/desktop" 2>/dev/null)
+name=${name//[^a-z0-9-]/}
+session=/usr/local/lib/rove/sessions/${name:-xfce}
+if [[ ! -e "$HOME/.config/henge-recovery" ]]; then
+    echo "Starting $session"
+    started=$SECONDS
+    "$session"
+    status=$?
+    henge-helper --disconnect
+    # A compositor can exit 0 after its desktop died, so a short run counts as a failure too.
+    if ((status == 0 && SECONDS - started >= 10)); then exit 0; fi
+    echo "$session ended with status $status after $((SECONDS - started))s. Starting the Henge recovery desktop."
+fi
+
+export XDG_CURRENT_DESKTOP=labwc XDG_SESSION_DESKTOP=labwc
+exec /usr/lib/ld-linux-aarch64.so.1 --library-path /usr/local/lib/henge /usr/bin/labwc

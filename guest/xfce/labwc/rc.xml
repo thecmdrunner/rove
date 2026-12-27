@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <core><decoration>server</decoration></core>
+  <theme>
+    <name>Rove</name>
+    <cornerRadius>20</cornerRadius>
+    <font name="Schibsted Grotesk" size="11"/>
+    <titlebar><layout>icon:iconify,max,close</layout></titlebar>
+  </theme>
+  <placement><policy>cascade</policy></placement>
+  <focus><followMouse>no</followMouse><raiseOnFocus>no</raiseOnFocus></focus>
+  <desktops number="1"/>
+  <resize><cornerRange>24</cornerRange></resize>
+  <keyboard>
+    <default/>
+    <keybind key="Super_L" onRelease="yes"><action name="Execute" command="xfce4-popup-whiskermenu"/></keybind>
+    <keybind key="W-space"><action name="Execute" command="xfce4-popup-whiskermenu"/></keybind>
+    <keybind key="W-Return"><action name="Execute" command="xfce4-terminal"/></keybind>
+    <keybind key="C-A-t"><action name="Execute" command="xfce4-terminal"/></keybind>
+    <keybind key="W-e"><action name="Execute" command="thunar"/></keybind>
+    <keybind key="A-F2"><action name="Execute" command="xfce4-appfinder --collapsed"/></keybind>
+    <keybind key="W-q"><action name="Close"/></keybind>
+    <keybind key="Print"><action name="Execute" command="xfce4-screenshooter"/></keybind>
+  </keyboard>
+  <libinput><device category="default"><accelProfile>flat</accelProfile></device></libinput>
+</labwc_config>
