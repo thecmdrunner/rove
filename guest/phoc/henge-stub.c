@@ -30,6 +30,7 @@
 #define DEVICE "/dev/henge-metal"
 
 static struct { uint32_t width, height, frames, rejected, pixels[HM_MAX_PIXELS]; } *screen;
+static uint32_t *desktop; /* what the packets draw on, shown on present */
 static uint8_t *registers, *upload, *cache;
 static uint32_t cached[HM_SLOTS], mode, rows;
 static _Atomic uint32_t viewport;
@@ -38,7 +39,7 @@ static long page;
 
 static void draw(const struct hm_packet *packet, const struct hm_draw *d) {
     for (uint32_t y = 0; y < d->height; y++) {
-        uint32_t *to = screen->pixels + (size_t)(d->y + y) * screen->width + d->x;
+        uint32_t *to = desktop + (size_t)(d->y + y) * screen->width + d->x;
         for (uint32_t x = 0; x < d->width; x++) {
             uint32_t p = d->bgra;
             if (d->flags & HM_CACHED) p = ((uint32_t *)cache)[d->offset / 4 + y * d->bgra + x];
@@ -83,7 +84,7 @@ static uint32_t load(uint32_t reg) {
     case HM_CAPTURE_ROW: return rows;
     case 4:
         if (4 * (size_t)screen->width * screen->height > HM_CAPACITY - sizeof(struct hm_packet)) return 0;
-        memcpy(upload + sizeof(struct hm_packet), screen->pixels, 4 * (size_t)screen->width * screen->height);
+        memcpy(upload + sizeof(struct hm_packet), desktop, 4 * (size_t)screen->width * screen->height);
         return 1;
     }
     return 0;
@@ -94,7 +95,10 @@ static void store(uint32_t reg, uint32_t value) {
     if (reg == 0) {
         if (!valid(packet, value & ~HM_PRESENT)) { screen->rejected++; return; }
         for (uint32_t i = 0; i < packet->count; i++) draw(packet, &packet->draws[i]);
-        if (value & HM_PRESENT) screen->frames++;
+        if (value & HM_PRESENT) {
+            memcpy(screen->pixels, desktop, 4 * (size_t)screen->width * screen->height);
+            screen->frames++;
+        }
     } else if (reg >= HM_SLOT_REG && reg < HM_SLOT_REG + 4 * HM_SLOTS) {
         uint32_t slot = (reg - HM_SLOT_REG) / 4;
         memcpy(cache + slot * HM_SLOT_BYTES, packet->pixels, value);
@@ -103,11 +107,11 @@ static void store(uint32_t reg, uint32_t value) {
         mode = value;
         screen->width = value >> 16;
         screen->height = value & 0xffff;
-        memset(screen->pixels, 0, sizeof screen->pixels);
+        memset(desktop, 0, sizeof screen->pixels);
     } else if (reg == HM_CAPTURE_ROW && value < screen->height) {
         rows = hm_packet_rows(screen->width);
         if (rows > screen->height - value) rows = screen->height - value;
-        memcpy(packet->pixels, screen->pixels + (size_t)value * screen->width, 4 * (size_t)rows * screen->width);
+        memcpy(packet->pixels, desktop + (size_t)value * screen->width, 4 * (size_t)rows * screen->width);
     }
 }
 
@@ -157,6 +161,7 @@ static void start(void) {
     registers = mmap(NULL, page, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     upload = mmap(NULL, HM_CAPACITY + HM_SLOTS * HM_SLOT_BYTES, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     cache = upload + HM_CAPACITY;
+    desktop = calloc(HM_MAX_PIXELS, sizeof *desktop);
     device = ends[0];
     host = ends[1];
     mode = hm_mode(HM_WIDTH, HM_HEIGHT);

@@ -5,8 +5,16 @@ set -eu
 phoc=/usr/local/lib/rove/phoc/bin/phoc
 
 if [[ ${1:-} == --inside ]]; then
-    # Clipboard sync, and reuse of GPU slots that crashed apps leave behind.
-    if [[ -r /dev/henge-helper ]]; then henge-helper & fi
+    # Henge's helper syncs the clipboard and frees the GPU slots of crashed apps.
+    # Start it after Phosh, so that its bar goes below Phosh's and does not cover
+    # the edge that opens the quick settings.
+    (
+        for _ in {1..120}; do
+            if systemctl --user -q is-active mobi.phosh.Shell.service; then break; fi
+            sleep 0.5
+        done
+        if [[ -r /dev/henge-helper ]]; then exec henge-helper; fi
+    ) &
     exec gnome-session --session=phosh
 fi
 
@@ -15,8 +23,9 @@ export XDG_CURRENT_DESKTOP=Phosh:GNOME XDG_SESSION_DESKTOP=phosh XDG_SESSION_TYP
 export WLR_BACKENDS=${WLR_BACKENDS:-headless,libinput} WLR_RENDERER=pixman WLR_HEADLESS_OUTPUTS=1 WLR_NO_HARDWARE_CURSORS=1
 # Only Hyprland needs this. Phoc reads Henge's surfaces directly.
 unset HENGE_VK_COPY
-# Omarchy points every toolkit at Fcitx. Phosh's keyboard uses Wayland instead.
-export INPUT_METHOD='' GTK_IM_MODULE='' QT_IM_MODULE='' SDL_IM_MODULE='' XMODIFIERS=''
+# Omarchy selects Fcitx for text input. Phosh's keyboard uses Wayland. GNOME's
+# session replaces the Qt and X11 settings itself.
+export INPUT_METHOD='' SDL_IM_MODULE=''
 
 status=0
 "$phoc" -v -S -E "$0 --inside" || status=$?

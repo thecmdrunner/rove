@@ -26,11 +26,25 @@ enabled() {
 
 echo "== packages"
 before=$(enabled)
-packages=(phosh stevia phosh-mobile-settings gnome-backgrounds)
-# Use the package lists that match this system. Refresh them only if the mirror
-# no longer has those files. Never upgrade the rest of the system.
-for refresh in '' '' -y -y; do
-    if sudo pacman -S $refresh --needed --noconfirm --noprogressbar "${packages[@]}"; then break; fi
+packages=(phosh stevia phosh-mobile-settings gnome-backgrounds hunspell-en_us)
+# Start with the package lists that match this system. Refresh them only if the
+# mirror no longer has those files. Never upgrade what is installed: Henge's
+# libraries fit these versions.
+install_packages() {
+    local missing plan upgrades
+    mapfile -t missing < <(pacman -T "${packages[@]}")
+    [[ -n ${missing[*]} ]] || return 0
+    plan=$(pacman -S --print --print-format %n "${missing[@]}") || return 1
+    upgrades=$(grep -Fxf <(pacman -Qq) <<< "$plan") || true
+    if [[ -n $upgrades ]]; then
+        echo "Stopped. This would replace installed packages:" $upgrades
+        exit 1
+    fi
+    sudo pacman -S --noconfirm --noprogressbar "${missing[@]}"
+}
+for attempt in 1 2 3 4; do
+    if ((attempt > 2)); then sudo pacman -Sy || true; fi
+    if install_packages; then break; fi
     sleep 5
 done
 pacman -Q "${packages[@]}" phoc
@@ -86,7 +100,7 @@ polkit.addRule(function(action, subject) {
     }
 });
 END
-systemctl --user daemon-reload
+systemctl --user daemon-reload || true # the restart does it too
 
 echo "== nothing new starts on its own"
 # The packages add autostart files that would run in XFCE too. Omarchy hides its

@@ -82,3 +82,14 @@
      phoc_output_config_dump (output_config, "Config file ");
    } else {
      const char *identifier = phoc_output_get_identifier (self);
+@@ -1953,7 +1987,9 @@
+     oc->mode.refresh_rate = head->state.custom_mode.refresh / 1000.0;
+   }
+ 
+-  oc->transform = head->state.transform;
++  /* The iPad rotates the picture itself */
++  oc->transform = is_henge_output (self->wlr_output) ?
++    WL_OUTPUT_TRANSFORM_NORMAL : head->state.transform;
+   oc->scale = adjust_frac_scale (head->state.scale);
+   oc->scale_filter = priv->scale_filter;
+ 
