@@ -1,0 +1,14 @@
+#!/usr/bin/python3
+"""The Mouse and Touchpad page. XFCE's own only works under X11, and here iPadOS moves the pointer."""
+import gi
+
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk
+
+dialog = Gtk.MessageDialog(title="Mouse and Touchpad", buttons=Gtk.ButtonsType.CLOSE,
+                           text="Your iPad controls the pointer")
+dialog.format_secondary_text(
+    "On the iPad, open Settings > General > Trackpad & Mouse to change the pointer speed, "
+    "scrolling direction and clicks. Linux follows them.")
+dialog.set_icon_name("org.xfce.settings.mouse")
+dialog.run()

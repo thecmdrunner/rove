@@ -20,7 +20,7 @@ install_missing() { # [--asdeps] PACKAGE...
 }
 
 build_dock() {
-    if [[ $(pacman -Q crystal-dock 2>/dev/null) == 'crystal-dock 2.16-4' ]]; then echo "The dock is already installed."; return; fi
+    if [[ $(pacman -Q crystal-dock 2>/dev/null) == 'crystal-dock 2.16-5' ]]; then echo "The dock is already installed."; return; fi
     local dir new
     dir=$(mktemp -d)
     cp "$here"/layout/{PKGBUILD,touch.patch} "$dir/"
@@ -57,10 +57,10 @@ main() {
     ((EUID != 0)) || { echo "Run this as arch, not root."; return 1; }
     [[ -x /usr/local/lib/rove/sessions/xfce ]] || { echo "Run install-xfce.sh first."; return 1; }
     sudo -n true
-    install_missing xfce4-genmon-plugin xfce4-taskmanager papirus-icon-theme breeze-cursors
+    install_missing python-gobject xfce4-genmon-plugin xfce4-taskmanager papirus-icon-theme breeze-cursors
     build_dock
     build_helper
-    for file in battery stats dock appearance; do
+    for file in battery stats dock appearance ipad-pointer; do
         sudo install -Dm755 "$here/layout/$file" "/usr/local/lib/rove/$file"
     done
     sudo ln -sfn /usr/local/lib/rove/appearance /usr/local/bin/rove-appearance
@@ -69,6 +69,9 @@ main() {
     sudo cp -rT "$here/layout/xdg" "$share/xdg"
     sudo cp -rT "$here/layout/crystal-dock" "$share/crystal-dock"
     sudo cp "$here/layout/appearance.conf" "$share/"
+    # Some settings pages only work under X11 and would close without a word.
+    sudo mkdir -p /usr/local/share/applications
+    sudo cp "$here"/layout/applications/*.desktop /usr/local/share/applications/
     reset_panel
     if [[ -e ~/.config/gtk-3.0/bookmarks ]]; then sed -i 's/ Henge Shared$/ iPad files/' ~/.config/gtk-3.0/bookmarks; fi
     ldd /usr/bin/crystal-dock /usr/local/lib/rove/henge-helper | grep 'not found' && return 1

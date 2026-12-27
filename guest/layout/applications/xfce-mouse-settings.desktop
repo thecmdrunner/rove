@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Mouse and Touchpad
+Comment=The iPad's own settings set the pointer's speed, scrolling and clicks
+Keywords=settings;buttons;scroll;direction;pointer;speed;double click;wheel;
+Exec=/usr/local/lib/rove/ipad-pointer
+Icon=org.xfce.settings.mouse
+Categories=XFCE;GTK;Settings;DesktopSettings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;
+OnlyShowIn=XFCE;

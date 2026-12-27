@@ -1,5 +1,5 @@
 diff --git a/src/view/dock_panel.cc b/src/view/dock_panel.cc
-index dc82c94..02c1d15 100644
+index dc82c94..f15f143 100644
 --- a/src/view/dock_panel.cc
 +++ b/src/view/dock_panel.cc
 @@ -725,6 +725,11 @@ void DockPanel::mouseMoveEvent(QMouseEvent* e) {
@@ -35,18 +35,22 @@ index dc82c94..02c1d15 100644
  bool DockPanel::checkMouseEnter(int x, int y) {
    int x0, y0;
    if (position_ == PanelPosition::Bottom) {
-@@ -873,6 +889,11 @@ void DockPanel::mousePressEvent(QMouseEvent* e) {
-     return;
+@@ -869,8 +885,13 @@ bool DockPanel::isEmpty() {
+ }
+ 
+ void DockPanel::mousePressEvent(QMouseEvent* e) {
+-  if (isAnimationActive_) {
+-    return;
++  // A quick click or a finger lands before the zoom ends, or before the pointer has moved on the dock.
++  if (isAnimationActive_ || isEntering_ || activeItem_ < 0) {
++    setUpdatesEnabled(false);
++    while (isAnimationActive_) { updateAnimation(); }
++    setUpdatesEnabled(true);
++    isEntering_ = false;
++    mouseMoveEvent(e);
    }
  
-+  // A finger that lands on the same spot twice sends no move event, so find the item under it here.
-+  if (activeItem_ < 0 && e->source() != Qt::MouseEventNotSynthesized) {
-+    mouseMoveEvent(e);
-+  }
-+
    if (activeItem_ >= 0 && activeItem_ < static_cast<int>(items_.size())) {
-     items_[activeItem_]->maybeResetActiveWindow(e);
-     items_[activeItem_]->mousePressEvent(e);
 @@ -1334,6 +1355,8 @@ void DockPanel::removeTask(void* window) {
        if (items_[i]->shouldBeRemoved()) {
          items_.erase(items_.begin() + i);
