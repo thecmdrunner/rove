@@ -15,8 +15,8 @@ runs() { check "$1" pgrep -xf "$2"; }
 echo "desktop=$want options=$opts $(date '+%F %T %Z') up $(awk '{print int($1)}' /proc/uptime)s"
 case $want in
     hyprland) runs compositor '.*/Hyprland( .*)?'; runs shell '.*quickshell .*' ;;
-    xfce) runs compositor '([^ ]*/)?labwc( .*)?'; runs panel '([^ ]*/)?xfce4-panel( .*)?'; runs wallpaper '([^ ]*/)?xfdesktop( .*)?' ;;
-    phosh) runs compositor '([^ ]*/)?phoc( .*)?'; runs shell '([^ ]*/)?phosh( .*)?' ;;
+    xfce) runs compositor '([^ ]*ld-linux[^ ]* .* )?([^ ]*/)?labwc( .*)?'; runs panel '([^ ]*/)?xfce4-panel( .*)?'; runs wallpaper '([^ ]*/)?xfdesktop( .*)?' ;;
+    phosh) runs compositor '([^ ]*ld-linux[^ ]* .* )?([^ ]*/)?phoc( .*)?'; runs shell '([^ ]*/)?phosh( .*)?' ;;
 esac
 runs henge-helper '([^ ]*/)?henge-helper( .*)?'
 check clipboard bash -o pipefail -c 'old=$(wl-paste -n -t text 2>/dev/null); m=rove-$RANDOM; wl-copy "$m"; sleep .3; got=$(wl-paste -n); printf %s "$old" | wl-copy; [ "$got" = "$m" ] && echo "round trip"'
