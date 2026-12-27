@@ -45,11 +45,11 @@ It's a personal project built around that one trip.
 | Kernel | Henge's small Linux kernel, plus the few drivers Rove needs. |
 | System | Arch Linux ARM today. The plan is a read-only image with two copies, so an update can be undone. |
 | Your data | The plan is a separate disk that survives updates and resets. |
-| Desktop | XFCE, on the labwc compositor. [Phosh](https://phosh.mobi), GNOME's touch shell, is a second one to switch to. |
+| Desktop | XFCE, on the labwc compositor. |
 | Apps | pacman and Pamac today. Flatpak once the system is read-only. |
 | Link to the Mac | Tailscale inside Linux, with sessions that reconnect. |
 
-Both desktops draw through wlroots 0.20, which Henge already patches to reach Metal. GNOME Shell and KDE Plasma have their own display code, and each would need its own port.
+It draws through wlroots 0.20, which Henge already patches to reach Metal. GNOME Shell and KDE Plasma have their own display code, and each would need its own port.
 
 ## Set it up
 
@@ -61,7 +61,7 @@ guest/install-layout.sh     # panel, dock, light and dark modes
 guest/install-manjaro.sh    # optional: Manjaro's look and apps
 ```
 
-Restart Linux to see it. [The guest guide](guest/README.md) covers removing the tiling desktop and changing the theme, and [Phosh](guest/PHOSH.md) has its own guide. `guest/verify.sh` checks the result.
+Restart Linux to see it. [The guest guide](guest/README.md) covers removing the tiling desktop and changing the theme. `guest/verify.sh` checks the result.
 
 ## Hardware
 
@@ -99,4 +99,4 @@ What iPadOS lets an app reach decides most of this.
 
 Rove depends on [Henge](https://github.com/Leviidev/Henge) by Leviidev and [henge-ngx](https://github.com/hartlco/henge-ngx) by hartlco, who did the hard part. The dock is [Crystal Dock](https://github.com/dangvd/crystal-dock), the icons are [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme), and the cursor is KDE's Breeze.
 
-Licensed under [GPL-2.0](LICENSE), like Henge. The patches in `guest/phoc` and `guest/layout` change Phoc and Crystal Dock, and carry their license, GPL-3.0 or later. Rove is not affiliated with Apple or Manjaro. iPad and Apple Pencil are trademarks of Apple Inc.
+Licensed under [GPL-2.0](LICENSE), like Henge. The patches in `guest/layout` change Crystal Dock and carry its license, GPL-3.0 or later. Rove is not affiliated with Apple or Manjaro. iPad and Apple Pencil are trademarks of Apple Inc.

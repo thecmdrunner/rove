@@ -34,7 +34,7 @@ windows() {
 windows
 if [[ ${1:-} == --login ]]; then exit; fi   # labwc is about to start and nothing else runs yet
 
-# Browsers and GTK 4 apps ask the desktop portal, which reads this. It is all that Phosh needs.
+# Browsers and GTK 4 apps ask the desktop portal, which reads this.
 gsettings set org.gnome.desktop.interface color-scheme "prefer-$mode"
 if [[ ${XDG_CURRENT_DESKTOP:-} != XFCE ]]; then exit; fi
 

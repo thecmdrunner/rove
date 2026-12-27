@@ -1,7 +1,7 @@
 #!/bin/bash
 # Checks the running desktop from inside Linux and writes ~/Shared/rove-verify.txt.
 #   verify.sh DESKTOP [--touch] [--no-tiling] [--plant]
-# DESKTOP is hyprland, xfce or phosh. --touch and --no-tiling require those steps to be done.
+# DESKTOP is hyprland or xfce. --touch and --no-tiling require those steps to be done.
 # --plant adds a check that must fail, to prove a failure is reported. Exit code: the number of failed checks.
 want=$1; shift; opts=" $* "
 out=~/Shared/rove-verify.txt; pass=0; fail=0; ran=0
@@ -17,7 +17,6 @@ echo "desktop=$want options=$opts $(date '+%F %T %Z') up $(awk '{print int($1)}'
 case $want in
     hyprland) runs compositor '.*/Hyprland( .*)?'; runs shell '.*quickshell .*' ;;
     xfce) runs compositor '([^ ]*ld-linux[^ ]* .* )?([^ ]*/)?labwc( .*)?'; runs panel '([^ ]*/)?xfce4-panel( .*)?'; runs wallpaper '([^ ]*/)?xfdesktop( .*)?' ;;
-    phosh) runs compositor '([^ ]*ld-linux[^ ]* .* )?([^ ]*/)?phoc( .*)?'; runs shell '([^ ]*/)?phosh( .*)?' ;;
 esac
 runs henge-helper '([^ ]*/)?henge-helper( .*)?'
 # Text is put back afterwards. Anything else, such as an image, would be lost, so the check leaves it alone.

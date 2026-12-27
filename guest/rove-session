@@ -1,5 +1,5 @@
 #!/bin/bash
-# Starts the desktop named in ~/.config/rove/desktop (default: xfce) on Henge's display.
+# Starts XFCE on Henge's display.
 # ~/.bash_profile runs this once per login on tty1. If the desktop dies, Henge's labwc
 # recovery desktop starts in its place. That one is not retried, so nothing here can loop.
 # The display and GPU setup matches /usr/local/bin/henge-session.
@@ -23,9 +23,7 @@ fi
 export WLR_RENDERER=pixman WLR_NO_HARDWARE_CURSORS=1 WLR_BACKENDS="${WLR_BACKENDS:-headless,libinput}"
 export WLR_HEADLESS_OUTPUTS=1 WLR_SCENE_DISABLE_DIRECT_SCANOUT=1
 
-name=$(head -n1 "$HOME/.config/rove/desktop" 2>/dev/null)
-name=${name//[^a-z0-9-]/}
-session=/usr/local/lib/rove/sessions/${name:-xfce}
+session=/usr/local/lib/rove/sessions/xfce
 if [[ ! -e "$HOME/.config/henge-recovery" ]]; then
     echo "Starting $session"
     started=$SECONDS

@@ -7,7 +7,6 @@ Run these inside the guest as `arch`. Each one writes a log to `~/Shared` that e
 | `install-xfce.sh` | Installs XFCE and makes it the desktop that starts at boot. Safe to run again. It upgrades nothing and leaves the tiling desktop installed. |
 | `install-layout.sh` | Adds the panel with system stats, the dock, Papirus icons, Breeze cursors, and light and dark modes that follow the iPad. Run it after `install-xfce.sh`. |
 | `install-manjaro.sh` | Adds [Manjaro's look and apps](MANJARO.md). |
-| `install-phosh.sh` | Adds [Phosh](PHOSH.md), a second desktop made for touch. |
 | `verify.sh` | Checks the running desktop. |
 | `remove-tiling.sh` | Prints what it would remove and keep: Hyprland, sway, Omarchy's shell and settings, and what only they need. |
 | `remove-tiling.sh --yes` | Removes it. Works only from a terminal in the running XFCE desktop. |
@@ -17,8 +16,7 @@ Restart the guest after installing. Look at XFCE first, and remove the tiling de
 ## How the desktop starts
 
 The login on tty1 runs `/usr/local/bin/rove-session` from `~/.bash_profile`. It sets up Henge's display and GPU, then
-starts `/usr/local/lib/rove/sessions/<name>`, where `<name>` is the content of `~/.config/rove/desktop` (default `xfce`).
-If that desktop fails, Henge's recovery desktop starts instead. To go straight to the recovery desktop, run
+starts XFCE from `/usr/local/lib/rove/sessions/xfce`. If that fails, Henge's recovery desktop starts instead. To go straight to the recovery desktop, run
 `touch ~/.config/henge-recovery` and restart. Delete the file to leave it.
 
 XFCE has no Wayland window manager of its own yet, so its windows are managed by Henge's build of labwc.

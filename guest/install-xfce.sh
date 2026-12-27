@@ -63,6 +63,17 @@ use_stock_look() {
 
 # Linux stands still while the app is in the background, and its clock jumps ahead on return. systemd takes a pause of
 # over 3 minutes for a hang and kills its own journald, logind and resolved, so turn that watchdog off for every service.
+# The app shuts Linux down with the power key. Do not let a desktop take it.
+keep_power_key() {
+    sudo install -Dm644 /dev/stdin /etc/polkit-1/rules.d/50-rove-power-key.rules <<'END'
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.login1.inhibit-handle-power-key") {
+        return polkit.Result.NO;
+    }
+});
+END
+}
+
 allow_pauses() {
     printf '[Service]\nWatchdogSec=0\n' | sudo install -Dm644 /dev/stdin /etc/systemd/system/service.d/rove-pause.conf
     sudo systemctl daemon-reload
@@ -107,8 +118,7 @@ main() {
 
     allow_pauses
     open_keyring
-    mkdir -p ~/.config/rove
-    echo xfce > ~/.config/rove/desktop
+    keep_power_key
     # The console login on tty1 starts the desktop from this file. Henge's boot overlay does not touch it.
     # henge-session itself stays as it is: the overlay checks its checksum.
     sed -i 's|/usr/local/bin/henge-session|/usr/local/bin/rove-session|' ~/.bash_profile
