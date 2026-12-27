@@ -1,0 +1,68 @@
+/* @{name} for plain GTK 4 apps. libadwaita apps ignore GTK themes by design.
+   Built from brand/tokens.json by brand/build.py. */
+@import url("resource:///org/gtk/libgtk/theme/Default/@{base4}.css");
+
+window.background, .background { background-color: @{base}; color: @{text}; }
+headerbar { min-height: @{row}px; background: @{surface}; color: @{text}; border-color: @{line}; box-shadow: none; }
+.view, textview > text, listview, columnview, iconview { background-color: @{base}; color: @{text}; }
+
+button { min-height: 28px; padding: 4px 16px; border-radius: @{r_pill}px; border: none; background: @{raised}; color: @{text}; box-shadow: none; }
+button.image-button { min-width: 28px; padding: 4px; }
+button:hover, button:active, button:checked, headerbar button:checked, headerbar stackswitcher > button:checked, headerbar button.toggle:checked { background: @{pressed}; }
+button.flat { background: transparent; }
+button.flat:hover { background: @{pressed}; }
+link, button.link, button.link > label { color: @{accent}; }
+button.suggested-action { background: @{action}; color: @{onAction}; }
+button.destructive-action { background: @{danger}; color: @{onDanger}; }
+button:disabled, button:disabled:checked, button:disabled:backdrop { background: @{surface}; color: @{muted}; }
+button:backdrop:not(:disabled):not(.suggested-action):not(.destructive-action) { color: @{text}; }
+button:checked:backdrop, headerbar stackswitcher > button:checked:backdrop, headerbar button.toggle:checked:backdrop { background: @{pressed}; }
+button:focus-visible, switch:focus-visible, entry:focus-within { outline-color: @{accent}; }
+
+entry, spinbutton:not(.vertical) { min-height: 36px; border-radius: @{r_control}px; border: 1px solid @{outline}; background: @{surface}; color: @{text}; box-shadow: none; }
+entry { padding: 0 12px; }
+entry:disabled, spinbutton:disabled:not(.vertical) { border-color: @{line}; background: @{base}; color: @{muted}; }
+spinbutton:not(.vertical) { padding: 0; }
+spinbutton > text { min-height: 34px; padding: 0 12px; background: transparent; }
+spinbutton > button.image-button { min-width: 36px; padding: 0; border-left: 1px solid @{line}; border-radius: 0; background: transparent; }
+.linked:not(.vertical) > entry:first-child { border-radius: @{r_control}px 0 0 @{r_control}px; }
+.linked:not(.vertical) > button:not(:first-child):not(:last-child) { border-radius: 0; }
+.linked:not(.vertical) > button:first-child:not(:only-child) { border-radius: 18px 0 0 18px; }
+.linked:not(.vertical) > button:last-child:not(:only-child) { border-radius: 0 18px 18px 0; }
+
+notebook, notebook > stack:not(:only-child) { background: @{base}; }
+notebook > header { padding: 4px; border-color: @{line}; background: @{surface}; }
+notebook > header > tabs > tab { min-height: 28px; padding: 4px 16px; margin: 0 2px; border: none; border-radius: @{r_pill}px; color: @{muted}; }
+notebook > header.top > tabs > tab, notebook > header.bottom > tabs > tab, notebook > header.left > tabs > tab, notebook > header.right > tabs > tab,
+notebook > header.top > tabs > tab:hover, notebook > header.bottom > tabs > tab:hover, notebook > header.left > tabs > tab:hover, notebook > header.right > tabs > tab:hover,
+notebook > header.top > tabs > tab:checked, notebook > header.bottom > tabs > tab:checked, notebook > header.left > tabs > tab:checked, notebook > header.right > tabs > tab:checked { box-shadow: none; }
+notebook > header > tabs > tab:hover { background: @{raised}; color: @{text}; }
+notebook > header > tabs > tab:checked { background: @{pressed}; color: @{text}; }
+entry:focus-within { border-color: @{accent}; outline: 1px solid @{accent}; outline-offset: -1px; }
+
+popover > contents { background: @{surface}; color: @{text}; border: 1px solid @{outline}; border-radius: @{r_card}px; padding: 8px; }
+popover modelbutton { min-height: 36px; padding: 4px 12px; border-radius: @{r_control}px; }
+popover modelbutton:hover { background: @{pressed}; }
+
+row { min-height: 36px; }
+row:selected, .view:selected, selection, text > selection, text > selection:focus-within, entry > text > selection:focus-within, spinbutton:not(.vertical) > text > selection:focus-within, textview > text > selection, textview > text > selection:focus-within, flowboxchild:selected { background-color: @{accent}; color: @{onAccent}; }
+
+check, radio { min-width: 20px; min-height: 20px; border: 1px solid @{outline}; background: @{surface}; box-shadow: none; }
+check:checked, check:indeterminate, radio:checked, radio:indeterminate, switch:checked { background: @{accent}; border-color: @{accent}; color: @{onAccent}; }
+switch { border: 1px solid @{outline}; border-radius: @{r_pill}px; background: @{raised}; }
+switch > slider { min-width: 26px; min-height: 26px; border: none; border-radius: @{r_pill}px; background: @{text}; box-shadow: none; }
+switch:disabled { border-color: @{line}; background: @{surface}; }
+switch:disabled > slider { background: @{outline}; }
+switch:checked > slider { background: @{onAccent}; }
+columnview > header > button, treeview.view > header > button { border-radius: 0; background: @{base}; color: @{muted}; }
+check { border-radius: @{r_check}px; }
+scale > trough, progressbar > trough, levelbar > trough { background: @{pressed}; border: none; border-radius: @{r_pill}px; }
+scale > trough > slider { min-width: 24px; min-height: 24px; margin: -10px; border: none; border-radius: @{r_pill}px; background: @{text}; box-shadow: 0 0 0 3px @{base}; }
+scale:disabled > trough > slider { background: @{outline}; }
+scale.horizontal > trough { min-height: 6px; }
+scale.vertical > trough { min-width: 6px; }
+levelbar > trough > block.empty { border: none; background: transparent; }
+levelbar > trough > block:not(.empty), levelbar > trough > block.high { border: none; background: @{accent}; }
+scale > trough > highlight, progressbar > trough > progress { background: @{accent}; border: none; border-radius: @{r_pill}px; }
+progressbar > trough > progress, scale > trough > highlight { min-width: 6px; min-height: 6px; margin: 0; }
+tooltip { background: @{raised}; color: @{text}; border-radius: @{r_small}px; }

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Rove
+Comment=Rove desktop theme for touch and mouse
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Rove

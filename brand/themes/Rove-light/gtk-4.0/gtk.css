@@ -1,0 +1,68 @@
+/* Rove-light for plain GTK 4 apps. libadwaita apps ignore GTK themes by design.
+   Built from brand/tokens.json by brand/build.py. */
+@import url("resource:///org/gtk/libgtk/theme/Default/Default-light.css");
+
+window.background, .background { background-color: #FFFFFF; color: #0B1214; }
+headerbar { min-height: 44px; background: #F0F5F4; color: #0B1214; border-color: #D2DDDC; box-shadow: none; }
+.view, textview > text, listview, columnview, iconview { background-color: #FFFFFF; color: #0B1214; }
+
+button { min-height: 28px; padding: 4px 16px; border-radius: 999px; border: none; background: #E3EBEA; color: #0B1214; box-shadow: none; }
+button.image-button { min-width: 28px; padding: 4px; }
+button:hover, button:active, button:checked, headerbar button:checked, headerbar stackswitcher > button:checked, headerbar button.toggle:checked { background: #D2DDDC; }
+button.flat { background: transparent; }
+button.flat:hover { background: #D2DDDC; }
+link, button.link, button.link > label { color: #006D68; }
+button.suggested-action { background: #0B1214; color: #FFFFFF; }
+button.destructive-action { background: #B9203A; color: #FFFFFF; }
+button:disabled, button:disabled:checked, button:disabled:backdrop { background: #F0F5F4; color: #4A5E62; }
+button:backdrop:not(:disabled):not(.suggested-action):not(.destructive-action) { color: #0B1214; }
+button:checked:backdrop, headerbar stackswitcher > button:checked:backdrop, headerbar button.toggle:checked:backdrop { background: #D2DDDC; }
+button:focus-visible, switch:focus-visible, entry:focus-within { outline-color: #006D68; }
+
+entry, spinbutton:not(.vertical) { min-height: 36px; border-radius: 12px; border: 1px solid #6B8388; background: #F0F5F4; color: #0B1214; box-shadow: none; }
+entry { padding: 0 12px; }
+entry:disabled, spinbutton:disabled:not(.vertical) { border-color: #D2DDDC; background: #FFFFFF; color: #4A5E62; }
+spinbutton:not(.vertical) { padding: 0; }
+spinbutton > text { min-height: 34px; padding: 0 12px; background: transparent; }
+spinbutton > button.image-button { min-width: 36px; padding: 0; border-left: 1px solid #D2DDDC; border-radius: 0; background: transparent; }
+.linked:not(.vertical) > entry:first-child { border-radius: 12px 0 0 12px; }
+.linked:not(.vertical) > button:not(:first-child):not(:last-child) { border-radius: 0; }
+.linked:not(.vertical) > button:first-child:not(:only-child) { border-radius: 18px 0 0 18px; }
+.linked:not(.vertical) > button:last-child:not(:only-child) { border-radius: 0 18px 18px 0; }
+
+notebook, notebook > stack:not(:only-child) { background: #FFFFFF; }
+notebook > header { padding: 4px; border-color: #D2DDDC; background: #F0F5F4; }
+notebook > header > tabs > tab { min-height: 28px; padding: 4px 16px; margin: 0 2px; border: none; border-radius: 999px; color: #4A5E62; }
+notebook > header.top > tabs > tab, notebook > header.bottom > tabs > tab, notebook > header.left > tabs > tab, notebook > header.right > tabs > tab,
+notebook > header.top > tabs > tab:hover, notebook > header.bottom > tabs > tab:hover, notebook > header.left > tabs > tab:hover, notebook > header.right > tabs > tab:hover,
+notebook > header.top > tabs > tab:checked, notebook > header.bottom > tabs > tab:checked, notebook > header.left > tabs > tab:checked, notebook > header.right > tabs > tab:checked { box-shadow: none; }
+notebook > header > tabs > tab:hover { background: #E3EBEA; color: #0B1214; }
+notebook > header > tabs > tab:checked { background: #D2DDDC; color: #0B1214; }
+entry:focus-within { border-color: #006D68; outline: 1px solid #006D68; outline-offset: -1px; }
+
+popover > contents { background: #F0F5F4; color: #0B1214; border: 1px solid #6B8388; border-radius: 20px; padding: 8px; }
+popover modelbutton { min-height: 36px; padding: 4px 12px; border-radius: 12px; }
+popover modelbutton:hover { background: #D2DDDC; }
+
+row { min-height: 36px; }
+row:selected, .view:selected, selection, text > selection, text > selection:focus-within, entry > text > selection:focus-within, spinbutton:not(.vertical) > text > selection:focus-within, textview > text > selection, textview > text > selection:focus-within, flowboxchild:selected { background-color: #006D68; color: #FFFFFF; }
+
+check, radio { min-width: 20px; min-height: 20px; border: 1px solid #6B8388; background: #F0F5F4; box-shadow: none; }
+check:checked, check:indeterminate, radio:checked, radio:indeterminate, switch:checked { background: #006D68; border-color: #006D68; color: #FFFFFF; }
+switch { border: 1px solid #6B8388; border-radius: 999px; background: #E3EBEA; }
+switch > slider { min-width: 26px; min-height: 26px; border: none; border-radius: 999px; background: #0B1214; box-shadow: none; }
+switch:disabled { border-color: #D2DDDC; background: #F0F5F4; }
+switch:disabled > slider { background: #6B8388; }
+switch:checked > slider { background: #FFFFFF; }
+columnview > header > button, treeview.view > header > button { border-radius: 0; background: #FFFFFF; color: #4A5E62; }
+check { border-radius: 6px; }
+scale > trough, progressbar > trough, levelbar > trough { background: #D2DDDC; border: none; border-radius: 999px; }
+scale > trough > slider { min-width: 24px; min-height: 24px; margin: -10px; border: none; border-radius: 999px; background: #0B1214; box-shadow: 0 0 0 3px #FFFFFF; }
+scale:disabled > trough > slider { background: #6B8388; }
+scale.horizontal > trough { min-height: 6px; }
+scale.vertical > trough { min-width: 6px; }
+levelbar > trough > block.empty { border: none; background: transparent; }
+levelbar > trough > block:not(.empty), levelbar > trough > block.high { border: none; background: #006D68; }
+scale > trough > highlight, progressbar > trough > progress { background: #006D68; border: none; border-radius: 999px; }
+progressbar > trough > progress, scale > trough > highlight { min-width: 6px; min-height: 6px; margin: 0; }
+tooltip { background: #E3EBEA; color: #0B1214; border-radius: 8px; }

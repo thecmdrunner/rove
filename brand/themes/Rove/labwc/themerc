@@ -1,0 +1,82 @@
+# Rove for labwc. Built from brand/tokens.json by brand/build.py.
+# Title bar height is button height plus twice the padding: 36 + 2 x 2 = 40.
+
+border.width: 1
+window.active.border.color: #6B8388
+window.inactive.border.color: #2A3A3F
+window.active.indicator.toggled-keybind.color: #FFC65C
+
+window.titlebar.padding.width: 8
+window.titlebar.padding.height: 2
+window.active.title.bg: Solid
+window.active.title.bg.color: #141E21
+window.inactive.title.bg: Solid
+window.inactive.title.bg.color: #0B1214
+window.active.label.text.color: #F3F8F7
+window.inactive.label.text.color: #A3B5B7
+window.label.text.justify: Left
+
+window.button.width: 36
+window.button.height: 36
+window.button.spacing: 4
+window.button.hover.bg.color: #2A3A3F
+window.button.hover.bg.corner-radius: 18
+window.active.button.unpressed.image.color: #F3F8F7
+window.inactive.button.unpressed.image.color: #A3B5B7
+
+window.active.shadow.size: 40
+window.inactive.shadow.size: 20
+window.active.shadow.color: #00000080
+window.inactive.shadow.color: #00000080
+
+menu.overlap.x: 0
+menu.overlap.y: 0
+menu.width.min: 200
+menu.width.max: 360
+menu.border.width: 1
+menu.border.color: #6B8388
+menu.items.padding.x: 16
+menu.items.padding.y: 12
+menu.items.bg.color: #141E21
+menu.items.text.color: #F3F8F7
+menu.items.active.bg.color: #2FD0C0
+menu.items.active.text.color: #0B1214
+menu.separator.width: 1
+menu.separator.padding.width: 16
+menu.separator.padding.height: 4
+menu.separator.color: #2A3A3F
+menu.title.bg.color: #0B1214
+menu.title.text.color: #A3B5B7
+menu.title.text.justify: Left
+
+osd.bg.color: #141E21
+osd.border.color: #6B8388
+osd.border.width: 1
+osd.label.text.color: #F3F8F7
+osd.workspace-switcher.boxes.width: 24
+osd.workspace-switcher.boxes.height: 24
+osd.window-switcher.preview.border.width: 2
+osd.window-switcher.preview.border.color: #2FD0C0
+
+# labwc 0.8 names
+osd.window-switcher.width: 640
+osd.window-switcher.padding: 8
+osd.window-switcher.item.padding.x: 16
+osd.window-switcher.item.padding.y: 12
+osd.window-switcher.item.active.border.width: 2
+
+# labwc 0.9 and later names
+osd.window-switcher.style-classic.width: 640
+osd.window-switcher.style-classic.padding: 8
+osd.window-switcher.style-classic.item.padding.x: 16
+osd.window-switcher.style-classic.item.padding.y: 12
+osd.window-switcher.style-classic.item.active.border.width: 2
+osd.window-switcher.style-classic.item.active.border.color: #2FD0C0
+osd.window-switcher.style-thumbnail.padding: 12
+osd.window-switcher.style-thumbnail.item.active.border.color: #2FD0C0
+
+snapping.overlay.region.bg.color: #2FD0C040
+snapping.overlay.edge.bg.color: #2FD0C040
+snapping.overlay.region.border.color: #2FD0C0
+snapping.overlay.edge.border.color: #2FD0C0
+magnifier.border.color: #2FD0C0

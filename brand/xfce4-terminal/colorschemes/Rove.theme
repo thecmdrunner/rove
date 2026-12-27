@@ -1,0 +1,13 @@
+[Scheme]
+Name=Rove
+ColorForeground=#F3F8F7
+ColorBackground=#0B1214
+ColorCursorUseDefault=FALSE
+ColorCursor=#2FD0C0
+ColorCursorForeground=#0B1214
+ColorSelectionUseDefault=FALSE
+ColorSelectionBackground=#2FD0C0
+ColorSelection=#0B1214
+ColorBoldUseDefault=TRUE
+TabActivityColor=#FFC65C
+ColorPalette=#1E2B2F;#FF7F87;#6FD98B;#FFC65C;#6DB8FF;#E79BF0;#2FD0C0;#C9D6D6;#6B8388;#FFA3A8;#9BE8AE;#FFD98F;#9CCEFF;#F0BDF6;#7FE6DA;#F3F8F7
