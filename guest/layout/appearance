@@ -23,7 +23,7 @@ if [[ $mode == auto ]]; then mode=$(cat "$ipad" 2>/dev/null || cut -d' ' -f1 "$a
 
 . "$share/layout/appearance.conf"
 if [[ -r $share/theme/appearance.conf ]]; then . "$share/theme/appearance.conf"; fi
-get() { local name=${mode}_$1; echo "${!name}"; }
+get() { local name=${mode}_$1; echo "${!name:-}"; }
 
 windows() {
     [[ -f $wm/rc.xml ]] || return 0
@@ -55,6 +55,10 @@ sed -nE '/^(Color|TabActivityColor)/{ s/([a-z])([A-Z])/\1-\2/g; s/^([^=]*)=/\L\1
     while read -r key value; do
         case $value in TRUE | FALSE) set_to xfce4-terminal "/$key" bool "${value,,}" ;; *) set_to xfce4-terminal "/$key" string "$value" ;; esac
     done
+if [[ $(get kvantum) ]]; then # the Qt theme; apps read it when they start
+    mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/Kvantum"
+    printf '[General]\ntheme=%s\n' "$(get kvantum)" > "${XDG_CONFIG_HOME:-$HOME/.config}/Kvantum/kvantum.kvconfig"
+fi
 dock=${XDG_CONFIG_HOME:-$HOME/.config}/crystal-dock/XFCE/appearance.conf
 if [[ -f $dock ]]; then # the dock reads its colours only when it starts
     pkill -x crystal-dock && sleep 0.5
