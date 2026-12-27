@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<!-- Manjaro's xfwm4 settings and shortcuts, for labwc. The shortcuts come from Manjaro's
+     xfce4-keyboard-shortcuts.xml, which only works under X11. -->
+<labwc_config>
+  <core><decoration>server</decoration></core>
+  <theme>
+    <name>Rove-Matcha-sea</name>
+    <icon>Papirus</icon>
+    <cornerRadius>2</cornerRadius>
+    <dropShadows>yes</dropShadows>
+    <font name="Noto Sans" size="10"/>
+    <titlebar><layout>icon:shade,iconify,max,close</layout></titlebar>
+  </theme>
+  <placement><policy>center</policy></placement>
+  <focus><followMouse>no</followMouse><raiseOnFocus>no</raiseOnFocus></focus>
+  <!-- Short names: under Wayland the panel shows them as text instead of small previews. -->
+  <desktops number="2" prefix=""/>
+  <resize><cornerRange>24</cornerRange></resize>
+  <keyboard>
+    <default/>
+    <keybind key="Super_L" onRelease="yes"><action name="Execute" command="xfce4-popup-whiskermenu"/></keybind>
+    <keybind key="A-F1"><action name="Execute" command="xfce4-popup-whiskermenu"/></keybind>
+    <keybind key="W-space"><action name="Execute" command="xfce4-popup-whiskermenu"/></keybind>
+    <keybind key="W-Return"><action name="Execute" command="xfce4-terminal"/></keybind>
+    <keybind key="C-A-t"><action name="Execute" command="xfce4-terminal --drop-down"/></keybind>
+    <keybind key="C-A-f"><action name="Execute" command="thunar"/></keybind>
+    <keybind key="W-e"><action name="Execute" command="thunar"/></keybind>
+    <keybind key="C-A-m"><action name="Execute" command="xfce4-taskmanager"/></keybind>
+    <keybind key="C-A-p"><action name="Execute" command="xfce4-display-settings --minimal"/></keybind>
+    <keybind key="C-Escape"><action name="Execute" command="xfdesktop --menu"/></keybind>
+    <keybind key="A-F2"><action name="Execute" command="xfce4-appfinder --collapsed"/></keybind>
+    <keybind key="Print"><action name="Execute" command="xfce4-screenshooter -fd 1"/></keybind>
+    <keybind key="S-Print"><action name="Execute" command="xfce4-screenshooter -wd 1"/></keybind>
+    <keybind key="C-S-Print"><action name="Execute" command="xfce4-screenshooter -r"/></keybind>
+    <keybind key="XF86Calculator"><action name="Execute" command="galculator"/></keybind>
+    <keybind key="W-q"><action name="Close"/></keybind>
+    <keybind key="A-F7"><action name="Move"/></keybind>
+    <keybind key="A-F8"><action name="Resize"/></keybind>
+    <keybind key="A-F9"><action name="Iconify"/></keybind>
+    <keybind key="A-F10"><action name="ToggleMaximize"/></keybind>
+    <keybind key="A-F11"><action name="ToggleFullscreen"/></keybind>
+    <keybind key="A-F12"><action name="ToggleAlwaysOnTop"/></keybind>
+    <keybind key="C-A-d"><action name="ToggleShowDesktop"/></keybind>
+    <keybind key="C-F1"><action name="GoToDesktop" to="1"/></keybind>
+    <keybind key="C-F2"><action name="GoToDesktop" to="2"/></keybind>
+    <keybind key="C-A-Left"><action name="GoToDesktop" to="left"/></keybind>
+    <keybind key="C-A-Right"><action name="GoToDesktop" to="right"/></keybind>
+    <keybind key="C-S-A-Left"><action name="SendToDesktop" to="left"/></keybind>
+    <keybind key="C-S-A-Right"><action name="SendToDesktop" to="right"/></keybind>
+  </keyboard>
+  <libinput><device category="default"><accelProfile>flat</accelProfile></device></libinput>
+</labwc_config>

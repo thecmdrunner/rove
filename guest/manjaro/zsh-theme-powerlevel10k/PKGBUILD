@@ -1,0 +1,25 @@
+# The prompt behind Manjaro's zsh setup. Manjaro's own package holds an x86_64 program (gitstatusd),
+# so this packs the same upstream release with the author's aarch64 build of it.
+pkgname=zsh-theme-powerlevel10k
+pkgver=1.21.0
+_gitstatus=1.5.4
+pkgrel=1
+epoch=1
+pkgdesc='Powerlevel10k theme for zsh, with gitstatusd for aarch64'
+arch=(aarch64)
+url=https://github.com/romkatv/powerlevel10k
+license=(MIT GPL-3.0-or-later)
+depends=(zsh)
+options=(!strip !debug)
+source=("p10k-$pkgver.tar.gz::$url/archive/50a35cc8d9f1488d18fb8aea6cddcfc31189cc9f.tar.gz"
+    "gitstatusd-$_gitstatus.tar.gz::https://github.com/romkatv/gitstatus/releases/download/v$_gitstatus/gitstatusd-linux-aarch64.tar.gz")
+sha256sums=(83bd7e382fa39d0f29264ea8183ad036cf444be5204d9eb35d3fadf130940272
+    32b57eb28bf6d80b280e4020a0045184f8ca897b20b570c12948aa6838673225)
+
+package() {
+    local dir=$pkgdir/usr/share/zsh-theme-powerlevel10k
+    mkdir -p "$dir"
+    cp -r powerlevel10k-*/. "$dir"
+    rm -rf "$dir"/{.git*,gitstatus/{src,deps,build,mbuild,Makefile,.git*}}
+    install -Dm755 gitstatusd-linux-aarch64 "$dir/gitstatus/usrbin/gitstatusd-linux-aarch64"
+}

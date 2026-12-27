@@ -1,0 +1,9 @@
+[Scheme]
+Name=Manjaro light
+ColorForeground=#1b2224
+ColorBackground=#ffffff
+ColorCursorUseDefault=TRUE
+ColorSelectionUseDefault=TRUE
+ColorBoldUseDefault=TRUE
+TabActivityColor=#aa0000
+ColorPalette=#1b2224;#aa0000;#007a00;#8a4500;#0000aa;#8a008a;#007a7a;#5a6164;#5a6164;#c01c28;#1a7f37;#7a5a00;#2a50c8;#a02aa0;#00707a;#1b2224
